@@ -56,6 +56,10 @@ namespace Stirge.UtilityAI
         /// </summary>
         private float m_range = 1f;
         /// <summary>
+        /// If this attack will snap onto nearby targets.
+        /// </summary>
+        private bool m_snapping = true;
+        /// <summary>
         /// The <see cref="Status"/>es that can be inflicted by this <see cref="Action"/>. See the individual <see cref="Status"/>es for targeting information.
         /// </summary>
         private Status[] m_statuses;
@@ -79,6 +83,7 @@ namespace Stirge.UtilityAI
         public TimelineAsset Timeline => m_timeline;
         public float Damage => m_damage;
         public float Range => m_range;
+        public bool DoSnapping => m_snapping;
 
         /// <inheritdoc/>
         public float Evaluate(UtilityEnemy user, CombatEntity target)
@@ -146,7 +151,7 @@ namespace Stirge.UtilityAI
             m_scoringMethods = scoringMethods;
         }
 
-        public static TAction Create<TAction>(float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, SerializedStatus_Base[] serializedStatuses) where TAction : Action, new()
+        public static TAction Create<TAction>(float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, bool snapping, SerializedStatus_Base[] serializedStatuses) where TAction : Action, new()
         {
             TAction action = new()
             {
@@ -158,38 +163,39 @@ namespace Stirge.UtilityAI
                 m_timeline = timeline,
                 m_damage = damage,
                 m_range = range,
+                m_snapping = snapping,
                 m_serializedStatuses = serializedStatuses,
             };
 
             return action;
         }
-        public static TAction Create<TAction, TArg>(TArg arg, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg>, new()
+        public static TAction Create<TAction, TArg>(TArg arg, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, bool snapping, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg>, new()
         {
-            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, serializedStatuses);
+            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, snapping, serializedStatuses);
             action.Setup(arg);
             return action;
         }
-        public static TAction Create<TAction, TArg0, TArg1>(TArg0 arg0, TArg1 arg1, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg0, TArg1>, new()
+        public static TAction Create<TAction, TArg0, TArg1>(TArg0 arg0, TArg1 arg1, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, bool snapping, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg0, TArg1>, new()
         {
-            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, serializedStatuses);
+            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, snapping, serializedStatuses);
             action.Setup(arg0, arg1);
             return action;
         }
-        public static TAction Create<TAction, TArg0, TArg1, TArg2>(TArg0 arg0, TArg1 arg1, TArg2 arg2, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg0, TArg1, TArg2>, new()
+        public static TAction Create<TAction, TArg0, TArg1, TArg2>(TArg0 arg0, TArg1 arg1, TArg2 arg2, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, bool snapping, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg0, TArg1, TArg2>, new()
         {
-            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, serializedStatuses);
+            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, snapping, serializedStatuses);
             action.Setup(arg0, arg1, arg2);
             return action;
         }
-        public static TAction Create<TAction, TArg0, TArg1, TArg2, TArg3>(TArg0 arg0, TArg1 arg1, TArg2 arg2, TArg3 arg3, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg0, TArg1, TArg2, TArg3>, new()
+        public static TAction Create<TAction, TArg0, TArg1, TArg2, TArg3>(TArg0 arg0, TArg1 arg1, TArg2 arg2, TArg3 arg3, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, bool snapping, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg0, TArg1, TArg2, TArg3>, new()
         {
-            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, serializedStatuses);
+            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, snapping, serializedStatuses);
             action.Setup(arg0, arg1, arg2, arg3);
             return action;
         }
-        public static TAction Create<TAction, TArg0, TArg1, TArg2, TArg3, TArg4>(TArg0 arg0, TArg1 arg1, TArg2 arg2, TArg3 arg3, TArg4 arg4, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg0, TArg1, TArg2, TArg3, TArg4>, new()
+        public static TAction Create<TAction, TArg0, TArg1, TArg2, TArg3, TArg4>(TArg0 arg0, TArg1 arg1, TArg2 arg2, TArg3 arg3, TArg4 arg4, float scaling, bool shouldFlushPlayerInputBuffer, float duration, string displayName, ActionType actionType, TimelineAsset timeline, float damage, float range, bool snapping, SerializedStatus_Base[] serializedStatuses) where TAction : Action, ISetupable<TArg0, TArg1, TArg2, TArg3, TArg4>, new()
         {
-            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, serializedStatuses);
+            var action = Create<TAction>(scaling, shouldFlushPlayerInputBuffer, duration, displayName, actionType, timeline, damage, range, snapping, serializedStatuses);
             action.Setup(arg0, arg1, arg2, arg3, arg4);
             return action;
         }

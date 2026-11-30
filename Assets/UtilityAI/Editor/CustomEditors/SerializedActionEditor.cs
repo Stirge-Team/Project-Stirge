@@ -16,11 +16,12 @@ namespace Stirge.UtilityAI.CustomEditors
         private const string s_timelineAssetPropertyName = "m_timeline";
         private const string s_damagePropertyName = "m_damage";
         private const string s_rangePropertyName = "m_range";
+        private const string s_snappingPropertyName = "m_snapping";
         private const string s_statusesPropertyName = "m_statuses";
         private const string s_conditionsPropertyName = "m_conditions";
         private const string s_scoringMethodsPropertyName = "m_scoringMethods";
 
-        private static readonly string[] s_basePropertyNames = new string[11]
+        private static readonly string[] s_basePropertyNames = new string[12]
         {
             s_scoreScalingPropertyName,
             s_shouldFlushPlayerInputBufferPropertyName,
@@ -30,6 +31,7 @@ namespace Stirge.UtilityAI.CustomEditors
             s_timelineAssetPropertyName,
             s_damagePropertyName,
             s_rangePropertyName,
+            s_snappingPropertyName,
             s_statusesPropertyName,
             s_conditionsPropertyName,
             s_scoringMethodsPropertyName
@@ -43,6 +45,7 @@ namespace Stirge.UtilityAI.CustomEditors
         private SerializedProperty m_timelineAssetProperty;
         private SerializedProperty m_damageProperty;
         private SerializedProperty m_rangeProperty;
+        private SerializedProperty m_snappingProperty;
         private SerializedProperty m_statusesProperty;
         private SerializedProperty m_conditionsProperty;
         private SerializedProperty m_scoringMethodsProperty;
@@ -61,6 +64,7 @@ namespace Stirge.UtilityAI.CustomEditors
             m_timelineAssetProperty = serializedObject.FindProperty(s_timelineAssetPropertyName);
             m_damageProperty = serializedObject.FindProperty(s_damagePropertyName);
             m_rangeProperty = serializedObject.FindProperty(s_rangePropertyName);
+            m_snappingProperty = serializedObject.FindProperty(s_snappingPropertyName);
             m_statusesProperty = serializedObject.FindProperty(s_statusesPropertyName);
             m_conditionsProperty = serializedObject.FindProperty(s_conditionsPropertyName);
             m_scoringMethodsProperty = serializedObject.FindProperty(s_scoringMethodsPropertyName);
@@ -76,6 +80,7 @@ namespace Stirge.UtilityAI.CustomEditors
             EGL.PropertyField(m_timelineAssetProperty);
             EGL.PropertyField(m_damageProperty);
             EGL.PropertyField(m_rangeProperty);
+            EGL.PropertyField(m_snappingProperty);
             EGL.PropertyField(m_statusesProperty);
         }
     }

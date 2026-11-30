@@ -82,7 +82,7 @@ namespace Stirge.Player
         public override void PerformAction(Action action)
         {
             // if action is an Attack
-            if (action.ActionType is ActionType.Melee or ActionType.Ranged)
+            if (action.DoSnapping)
             {
                 if (m_softlockTarget == null || Vector3.Distance(transform.position, m_softlockTarget.position) > m_softLockHoldRange) //if the last target is out of range or dead
                 {
