@@ -9,6 +9,7 @@ namespace Stirge.AttackTimeline.IFrameTrack
         private EntityHealth.InvincibilityType m_invincibilityType;
         private EntityHealth m_boundHealth;
         private bool m_hasBoundHealth => m_boundHealth != null;
+        private bool m_IsActive => m_boundHealth.HasActiveInvincibility(m_invincibilityType);  
 
         public IFrameBehaviour() { }
         public IFrameBehaviour(EntityHealth.InvincibilityType type)

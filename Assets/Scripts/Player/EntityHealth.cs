@@ -155,7 +155,7 @@ namespace Stirge.Combat
         #region Invincibility
         public void StartInvincibility(float time, InvincibilityType type, bool checkRedundency = true)
         {
-            if(checkRedundency && m_invincibility.HasFlag(type)) return; //skip if already active
+            if (checkRedundency && m_invincibility.HasFlag(type)) return; //skip if already active
 
             Debug.Log($"{name} is now {type}" + (time > 0 ? $" for {time} seconds." : ""));
             m_invincibility |= type;
@@ -178,6 +178,10 @@ namespace Stirge.Combat
         {
             yield return new WaitForSeconds(time);
             EndInvincibility(type);
+        }
+        public bool HasActiveInvincibility(InvincibilityType type)
+        {
+            return m_invincibility.HasFlag(type);
         }
 
         //Button/Unity Event calls
