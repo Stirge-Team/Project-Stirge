@@ -29,7 +29,7 @@ namespace Stirge.AttackTimeline.IFrameTrack
             if (!m_boundHealth)
                 return;
 
-            m_boundHealth.StartInvincibility((float)playable.GetDuration(), m_invincibilityType);
+            if(!m_IsActive) m_boundHealth.StartInvincibility((float)playable.GetDuration(), m_invincibilityType);
         }
     }
 }
