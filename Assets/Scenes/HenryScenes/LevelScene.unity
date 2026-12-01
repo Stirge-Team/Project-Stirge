@@ -3646,6 +3646,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MDL_Pillar (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3838263874443345284, guid: d02e4d5e81ceef241b42d5b5c5f14f8c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4986396314457987060, guid: d02e4d5e81ceef241b42d5b5c5f14f8c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 23.750027
@@ -14809,7 +14813,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -3.44655, y: 0, z: 5.4039497}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1503, y: 1.1503, z: 1.1503}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1450262799}
@@ -17810,6 +17814,10 @@ PrefabInstance:
     - target: {fileID: 3838263874443345284, guid: d02e4d5e81ceef241b42d5b5c5f14f8c, type: 3}
       propertyPath: m_Name
       value: MDL_Pillar (9)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3838263874443345284, guid: d02e4d5e81ceef241b42d5b5c5f14f8c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4986396314457987060, guid: d02e4d5e81ceef241b42d5b5c5f14f8c, type: 3}
       propertyPath: m_LocalPosition.x
