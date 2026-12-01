@@ -3,21 +3,20 @@ using UnityEngine;
 namespace Stirge.Combat.Hitboxes
 {
     using Destroyable;
-    using Stirge.UtilityAI;
 
-    public class HittableProp : Hittable
+    public class HittableProp : HurtboxCollider
     {
         [SerializeField] private int m_health = 3;
 
         /// <inheritdoc/>
-        protected override void HitInternal(CombatEntity attacker, SerializedHitboxData hitboxData, Vector3 hitPosition, Vector3 hitVelocity, Status[] statusesToInflict = null)
+        public override void Hit(HitData data)
         {
-            m_health -= hitboxData.Damage;
+            m_health -= data.damage;
 
             if (m_health <= 0)
             {
                 //my main goal is to
-                BlowUp(hitPosition, hitVelocity.normalized);
+                BlowUp(data.hitPosition, data.hitVelocity.normalized);
             }
         }
 

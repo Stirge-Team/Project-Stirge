@@ -1,4 +1,6 @@
 using UnityEngine;
+using Stirge.Combat.Hitboxes;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -23,6 +25,7 @@ namespace Stirge.Combat
         [SerializeField] private Animator m_anim;
         [SerializeField] private Rigidbody m_rb;
         [SerializeField] private Collider m_col;
+        [SerializeField] private Hurtbox m_hurtbox;
 
         [Header("Movement")]
         [SerializeField] private MotorMovementState m_defaultGroundedMovementState = MotorMovementState.Velocity;
@@ -78,6 +81,7 @@ namespace Stirge.Combat
         public Animator animator => m_anim;
         public Rigidbody Rigidbody => m_rb;
         public Collider Collider => m_col;
+        public Hurtbox Hurtbox => m_hurtbox;
 
         // protected properties
         protected MovementProperties groundedMovementProperties => m_groundedMovementProperties;

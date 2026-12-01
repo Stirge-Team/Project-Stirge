@@ -16,7 +16,7 @@ namespace Stirge.Combat
         Multiplicative
     }
     
-    public abstract class CombatEntity : Hittable
+    public abstract class CombatEntity : MonoBehaviour
     {
         [Header("References")]
         [SerializeField] private CombatEntityMotor m_motor;
@@ -341,17 +341,16 @@ namespace Stirge.Combat
             m_damageModifier -= modifier;
         }
 
-        /// <inheritdoc/>
-        protected override void HitInternal(CombatEntity attacker, SerializedHitboxData hitboxData, Vector3 hitPosition, Vector3 hitVelocity, Status[] statusesToInflict)
+        public virtual void OnHit(HitData data)
         {
             // if does not die to damage
-            if (!TakeDamage(hitboxData.Damage))
+            if (!TakeDamage(data.damage))
             {
-                if (statusesToInflict != null)
+                if (data.inflictedStatuses != null)
                 {
-                    foreach (Status s in statusesToInflict)
+                    foreach (Status s in data.inflictedStatuses)
                     {
-                        InflictStatus(attacker, s);
+                        InflictStatus(data.attacker, s);
                     }
                 }
             }

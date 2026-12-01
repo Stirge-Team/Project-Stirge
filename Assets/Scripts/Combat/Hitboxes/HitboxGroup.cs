@@ -6,24 +6,18 @@ namespace Stirge.Combat.Hitboxes
     {
         [SerializeField] private HitboxCollider[] m_hitboxes = new HitboxCollider[0];
 
-        private void Awake()
+        public override void InitHitbox(SerializedHitboxData hitboxData)
         {
             if (m_owner == null)
             {
-                Debug.LogError("Please provide a reference to the Combat Entity owner of this Hitbox Group!", this);
+                Debug.LogError($"Please provide a reference to the owner of this {nameof(HitboxGroup)}!", this);
                 enabled = false;
                 return;
             }
+
             foreach (HitboxCollider hitbox in m_hitboxes)
             {
                 hitbox.SetOwner(m_owner);
-            }
-        }
-
-        public override void InitHitbox(SerializedHitboxData hitboxData)
-        {
-            foreach (HitboxCollider hitbox in m_hitboxes)
-            {
                 hitbox.InitHitbox(hitboxData);
             }
         }
