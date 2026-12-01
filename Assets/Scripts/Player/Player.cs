@@ -24,8 +24,6 @@ namespace Stirge.Player
         private Transform m_softlockTarget = null; //either move this to the camera or put the hard lock on here (along with some of the lock on code.)
         [SerializeField, Tooltip("How far until the soft lock target is cleared.")] private float m_softLockHoldRange = 2;
         protected PlayerMotor PlayerMotor => (PlayerMotor)base.Motor;
-        protected Vector2 m_inputDirection;
-        public bool IsGettingMovementInput => m_inputDirection.magnitude > 0f;
 
         #region UnityEvents
         protected override void AwakeThis()
@@ -45,28 +43,13 @@ namespace Stirge.Player
         {
             if (!IsPerformingAction)
             {
-                Transform camTransform = m_camera.transform;
-                Vector3 attemptedMoveDirection = (new Vector3(camTransform.forward.x, 0, camTransform.forward.z) * m_inputDirection.y +
-                                                  new Vector3(camTransform.right.x, 0, camTransform.right.z) * m_inputDirection.x).normalized;
-                //TODO player rotation and lock on stuff here
-                if (attemptedMoveDirection.sqrMagnitude > 0)
-                {
-                    PlayerMotor.SetRotation(Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(attemptedMoveDirection), PlayerMotor.CurrentMovementProperties.AngularSpeed * Time.fixedDeltaTime));
-                }
-
-                if (PlayerMotor.HorizontalSpeed < PlayerMotor.CurrentMovementProperties.HorizontalTopSpeed ||
-                   Vector3.Angle(PlayerMotor.HorizontalDirection, attemptedMoveDirection) > 90.0f)
-                {
-                    PlayerMotor.AddForceClamped(PlayerMotor.InputStrengthScalar.Evaluate(m_inputDirection.sqrMagnitude) * m_inputDirection.magnitude * transform.forward * PlayerMotor.CurrentMovementProperties.Acceleration * Time.fixedDeltaTime);
-                }
-                else if(!IsGettingMovementInput && PlayerMotor.IsGrounded) PlayerMotor.SetMovementState(MotorMovementState.Kinematic);
-                
-                PlayerMotor.AddForceClamped(PlayerMotor.HorizontalDirection * -PlayerMotor.CurrentMovementProperties.Friction * Mathf.Clamp01(PlayerMotor.HorizontalSpeed) * Time.fixedDeltaTime);
+                PlayerMotor.ApplyDirectionalInput(m_camera.transform);
             }
         }
         #endregion
 
         #region Inputs
+        //this function might be rendered unused with the timeline - i dont believe that the dodge needs this.
         public void AttemptJump(InputAction.CallbackContext context)
         {
             // prevent Player from jumping while Performing an Action or while Stunned
@@ -127,10 +110,7 @@ namespace Stirge.Player
         public void OnMove(InputAction.CallbackContext context)
         {
             // prevent movement input while Player is stunned
-            if (IsStunned)
-                m_inputDirection = Vector2.zero;
-            else
-                m_inputDirection = context.ReadValue<Vector2>();
+            PlayerMotor.SetInputDirection(IsStunned ? Vector2.zero : context.ReadValue<Vector2>());
         }
 
         protected override void OnActionEndInternal(PlayableDirector director)

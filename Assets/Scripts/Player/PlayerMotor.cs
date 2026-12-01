@@ -3,6 +3,7 @@ using UnityEngine;
 namespace Stirge.Player
 {
     using Combat;
+    using UnityEngine.UIElements.Experimental;
 
     public class PlayerMotor : CombatEntityMotor
     {
@@ -16,12 +17,17 @@ namespace Stirge.Player
         private float m_coyoteCountdown;
         [SerializeField, Tooltip("How strong the player's input should register.")]
         private AnimationCurve m_inputStrengthScalar;
+        [SerializeField, Tooltip("How much should the change in input is needed to trigger a burst/dash")]
+        private float m_inputBurstThreashhold = 0.5f;
+        [SerializeField]
+        public float m_directionalBurstStrength = 2.0f;
 
         [Header("Player Animation Properties")]
         [SerializeField] private string m_speedPropertyName;
         [SerializeField] private string m_isGroundedPropertyName;
         [SerializeField] private string m_hitstunAnimName;
         [SerializeField] private string m_deathAnimName;
+
 
         private int m_speedPropertyHash;
         private int m_isGroundedPropertyHash;
@@ -39,7 +45,25 @@ namespace Stirge.Player
             ); //{get; private set;}
         public float HorizontalSpeed => HorizontalVelocity.sqrMagnitude;
         public Vector3 HorizontalDirection => HorizontalVelocity.normalized;
+        private Vector2 m_inputDirection = Vector2.zero;
+        public Vector2 InputDirection => m_inputDirection;
+        public Vector2 SetInputDirection(Vector2 value)
+        {
+            m_inputCache[1] = m_inputCache[0]; //move the last entry back
+            m_inputCache[0] = value;
+            m_inputDirection = value;
+
+            if (m_inputDirection.magnitude > 0) SetMovementState(MotorMovementState.Velocity);
+            else SetMovementState(MotorMovementState.Kinematic);
+
+            return m_inputDirection;
+        }
+
+        public bool IsGettingMovementInput => InputDirection.magnitude > 0f;
         public AnimationCurve InputStrengthScalar => m_inputStrengthScalar;
+        private Vector2[] m_inputCache = new Vector2[] { Vector2.zero, Vector2.zero };
+        private float m_inputDelta => m_inputCache[1].magnitude - m_inputCache[0].magnitude;//).magnitude;
+        public bool HasRecivedSuddenInput => m_inputDelta > m_inputBurstThreashhold;
 
         #region Unity Events
         protected override void OnAwake()
@@ -52,7 +76,7 @@ namespace Stirge.Player
         protected override void OnUpdate()
         {
             animator.SetBool(m_isGroundedPropertyHash, IsGrounded);
-            
+
             if (m_coyoteCountdown > 0)
             {
                 m_coyoteCountdown -= Time.deltaTime;
@@ -64,7 +88,7 @@ namespace Stirge.Player
             }
             else
             {
-                float newValue = Mathf.SmoothDamp(animator.GetFloat(m_speedPropertyHash), HorizontalSpeed / groundedMovementProperties.HorizontalTopSpeed, ref m_speedSmoothVelocity, 0.1f); 
+                float newValue = Mathf.SmoothDamp(animator.GetFloat(m_speedPropertyHash), HorizontalSpeed / groundedMovementProperties.HorizontalTopSpeed, ref m_speedSmoothVelocity, 0.1f);
                 animator.SetFloat(m_speedPropertyHash, newValue);
             }
         }
@@ -99,6 +123,29 @@ namespace Stirge.Player
         {
             SetMovementState(MotorMovementState.Force);
             Rigidbody.AddForce(force, ForceMode.Impulse);
+        }
+
+        public void ApplyDirectionalInput(Transform cam)
+        {
+            Vector3 attemptedMoveDirection = (new Vector3(cam.forward.x, 0, cam.forward.z) * InputDirection.y +
+                                              new Vector3(cam.right.x, 0, cam.right.z) * InputDirection.x).normalized;
+            //TODO player rotation and lock on stuff here
+            if (attemptedMoveDirection.sqrMagnitude > 0)
+            {
+                m_targetHeading = attemptedMoveDirection;
+            }
+
+            if (HorizontalSpeed < CurrentMovementProperties.HorizontalTopSpeed ||
+               Vector3.Angle(HorizontalDirection, attemptedMoveDirection) > 90.0f)
+            {
+                float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0);
+                m_currentVelocity = InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * InputDirection.magnitude * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment;
+
+                if (HasRecivedSuddenInput) AddVelocity(InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * m_targetHeading * m_directionalBurstStrength);
+            }
+            else if (!IsGettingMovementInput && IsGrounded) SetMovementState(MotorMovementState.Kinematic);
+
+            m_currentVelocity = HorizontalDirection * -CurrentMovementProperties.Friction * Mathf.Clamp01(HorizontalSpeed) * Time.fixedDeltaTime;
         }
         #endregion
 
