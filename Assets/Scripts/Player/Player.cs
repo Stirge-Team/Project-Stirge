@@ -15,7 +15,7 @@ namespace Stirge.Player
     {
         [Header("Player References")]
         [SerializeField] private PlayerInputProcessing m_input;
-        [SerializeField] private UnityEngine.Camera m_camera;
+        private UnityEngine.Camera m_camera;
 
         [Header("Attack Snapping")]
         [SerializeField, Tooltip("The minimum angle (in degrees) to find a valid snapping target.")]
@@ -41,7 +41,7 @@ namespace Stirge.Player
             }
         }
 
-        protected override void UpdateThis()
+        protected override void FixedUpdateThis()
         {
             if (!IsPerformingAction)
             {
@@ -57,11 +57,11 @@ namespace Stirge.Player
                 if (PlayerMotor.HorizontalSpeed < PlayerMotor.CurrentMovementProperties.HorizontalTopSpeed ||
                    Vector3.Angle(PlayerMotor.HorizontalDirection, attemptedMoveDirection) > 90.0f)
                 {
-                    PlayerMotor.AddForceClamped(PlayerMotor.InputStrengthScalar.Evaluate(m_inputDirection.sqrMagnitude) * m_inputDirection.magnitude * transform.forward * PlayerMotor.CurrentMovementProperties.Acceleration * Time.deltaTime);
+                    PlayerMotor.AddForceClamped(PlayerMotor.InputStrengthScalar.Evaluate(m_inputDirection.sqrMagnitude) * m_inputDirection.magnitude * transform.forward * PlayerMotor.CurrentMovementProperties.Acceleration * Time.fixedDeltaTime);
                 }
                 else if(!IsGettingMovementInput && PlayerMotor.IsGrounded) PlayerMotor.SetMovementState(MotorMovementState.Kinematic);
                 
-                PlayerMotor.AddForceClamped(PlayerMotor.HorizontalDirection * -PlayerMotor.CurrentMovementProperties.Friction * Mathf.Clamp01(PlayerMotor.HorizontalSpeed) * Time.deltaTime);
+                PlayerMotor.AddForceClamped(PlayerMotor.HorizontalDirection * -PlayerMotor.CurrentMovementProperties.Friction * Mathf.Clamp01(PlayerMotor.HorizontalSpeed) * Time.fixedDeltaTime);
             }
         }
         #endregion
@@ -82,7 +82,7 @@ namespace Stirge.Player
         public override void PerformAction(Action action)
         {
             // if action is an Attack
-            if (action.ActionType is ActionType.Melee or ActionType.Ranged)
+            if (action.DoSnapping)
             {
                 if (m_softlockTarget == null || Vector3.Distance(transform.position, m_softlockTarget.position) > m_softLockHoldRange) //if the last target is out of range or dead
                 {
@@ -115,11 +115,11 @@ namespace Stirge.Player
                         }
                     }
                 }
-            }
-            //hard rotate the player towards valid target if there is one
-            if (m_softlockTarget != null)
-            {
-                transform.LookAt(new Vector3(m_softlockTarget.position.x, transform.position.y, m_softlockTarget.position.z)); //stupid ngl
+                //hard rotate the player towards valid target if there is one
+                if (m_softlockTarget != null)
+                {
+                    transform.LookAt(new Vector3(m_softlockTarget.position.x, transform.position.y, m_softlockTarget.position.z)); //stupid ngl
+                }
             }
 
             base.PerformAction(action);

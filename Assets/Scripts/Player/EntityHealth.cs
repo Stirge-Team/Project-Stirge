@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
@@ -40,6 +41,7 @@ namespace Stirge.Combat
             Immortality = 16
         };
         private InvincibilityType m_invincibility;
+        private Coroutine[] m_invincibilityTimers;
         [Header("Events")]
         [SerializeField, Tooltip("Events to call only when this entity's health increases.")]
         private UnityEvent<float> m_healEvents;
@@ -53,9 +55,10 @@ namespace Stirge.Combat
         public void Start()
         {
             _maxHealth = _currentHealth = m_baseHealth;
+            m_invincibilityTimers = new Coroutine[(int)InvincibilityType.Immortality * 2 - 1];
         }
         #region Health
-        public void ModifyHealth(float amount, bool clamp = true, Object sender = null)
+        public void ModifyHealth(float amount, bool clamp = true, UnityEngine.Object sender = null)
         {
             if ((amount < 0 && m_invincibility.HasFlag(InvincibilityType.NoDamageHealth)) || m_invincibility.HasFlag(InvincibilityType.NoModifiationsHealth))
                 amount = 0;
@@ -74,7 +77,7 @@ namespace Stirge.Combat
             }
             CheckHealth();
         }
-        public void ModifyHealth(bool attemptRevive, float amount, bool clamp = true, Object sender = null)
+        public void ModifyHealth(bool attemptRevive, float amount, bool clamp = true, UnityEngine.Object sender = null)
         {
             if (attemptRevive)
                 Revive();
@@ -113,7 +116,7 @@ namespace Stirge.Combat
             else Debug.LogWarning($"{name} cannot be revived as they aren't dead.");
         }
         #region Max Health
-        public void ModifiyMaximumHealth(float amount, MaxHealthChangeBehaviour behaviour, Object sender = null)
+        public void ModifiyMaximumHealth(float amount, MaxHealthChangeBehaviour behaviour, UnityEngine.Object sender = null)
         {
             if ((amount < 0 && m_invincibility.HasFlag(InvincibilityType.NoDamageMaxHealth)) || m_invincibility.HasFlag(InvincibilityType.NoModifiationsMaxHealth))
                 amount = 0;
@@ -150,11 +153,21 @@ namespace Stirge.Combat
         }
         #endregion
         #region Invincibility
-        public void StartInvincibility(float time, InvincibilityType type)
+        public void StartInvincibility(float time, InvincibilityType type, bool checkRedundency = true)
         {
-            Debug.Log($"{name} is now {type}");
+            if (checkRedundency && HasActiveInvincibility(type)) return; //skip if already active
+
+            Debug.Log($"{name} is now {type}" + (time > 0 ? $" for {time} seconds." : ""));
             m_invincibility |= type;
-            if (time > 0) StartCoroutine(InvincibilityCountdown(time, type));
+
+            //get the type as an int
+            var index = (int)type;
+            //stop existing coroutines
+            if (m_invincibilityTimers[index] != null)
+                StopCoroutine(m_invincibilityTimers[index]);
+            //start a new timer if a time was given this call
+            if (time > 0)
+                m_invincibilityTimers[index] = StartCoroutine(InvincibilityCountdown(time, type));
         }
         public void EndInvincibility(InvincibilityType type)
         {
@@ -165,6 +178,10 @@ namespace Stirge.Combat
         {
             yield return new WaitForSeconds(time);
             EndInvincibility(type);
+        }
+        public bool HasActiveInvincibility(InvincibilityType type)
+        {
+            return m_invincibility.HasFlag(type);
         }
 
         //Button/Unity Event calls
