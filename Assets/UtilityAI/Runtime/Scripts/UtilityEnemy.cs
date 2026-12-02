@@ -104,7 +104,7 @@ namespace Stirge.UtilityAI
         }
         protected override void OnStopStun()
         {
-            if (EnemyMotor.NavMeshAgent.isStopped)
+            if (EnemyMotor.MovementState == MotorMovementState.Navigation && EnemyMotor.NavMeshAgent.isStopped)
                 EnemyMotor.NavMeshAgent.isStopped = false;
         }
         #endregion

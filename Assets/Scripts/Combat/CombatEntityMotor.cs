@@ -83,7 +83,8 @@ namespace Stirge.Combat
         protected MovementProperties groundedMovementProperties => m_groundedMovementProperties;
         protected MovementProperties aerialMovementProperties => m_aerialMovementProperties;
         protected LayerMask walkableLayers => m_walkableLayers;
-        protected MotorMovementState defaultMovementState => m_defaultGroundedMovementState;
+        protected MotorMovementState defaultGroundedMovementState => m_defaultGroundedMovementState;
+        protected MotorMovementState defaultAerialMovementState => m_defaultAerialMovementState;
         protected float horizontalTopSpeed => CurrentMovementProperties.HorizontalTopSpeed;
         protected float acceleration => CurrentMovementProperties.Acceleration;
         protected float angularSpeed => CurrentMovementProperties.AngularSpeed;
@@ -508,6 +509,10 @@ namespace Stirge.Combat
         protected virtual void OnChangeAerialMovementProperties(MovementProperties newProperties) { }
         #endregion
 
+        #region Knockdown
+        public virtual void StartKnockdown(float duration) { }
+        #endregion
+
         #region Movement State
         public void SetMovementState(MotorMovementState newState)
         {
@@ -578,7 +583,10 @@ namespace Stirge.Combat
         }
         protected virtual void OnActionStartInternal() { }
 
-        public virtual void OnActionEnd() { }
+        public virtual void OnActionEnd()
+        {
+            
+        }
         #endregion
 
 #if UNITY_EDITOR
