@@ -57,6 +57,8 @@ namespace Stirge.Combat.Hitboxes
             m_owner = owner;
         }
 
+#if UNITY_EDITOR
         public abstract void OnDrawGizmosSelected();
+#endif
     }
 }

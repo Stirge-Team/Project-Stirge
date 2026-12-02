@@ -34,7 +34,7 @@ namespace Stirge.AttackTimeline.HitboxTrack
                 return;
 
             // Enable Hitbox using found Data
-            m_boundHitbox.InitHitbox(m_hitboxData);
+            m_boundHitbox.SetData(m_hitboxData);
             m_initialised = true;
         }
 

@@ -1,6 +1,4 @@
 using UnityEngine;
-using Stirge.Combat.Hitboxes;
-
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -8,6 +6,8 @@ using UnityEditor;
 
 namespace Stirge.Combat
 {
+    using Hitboxes;
+
     public enum MotorMovementState
     {
         Force,
@@ -589,6 +589,9 @@ namespace Stirge.Combat
         #region Debug
         private void OnDrawGizmosSelected()
         {
+            if (Selection.activeGameObject != gameObject)
+                return;
+
             if (m_rb == null || m_col == null)
                 return;
 

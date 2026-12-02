@@ -43,10 +43,7 @@ namespace Stirge.Combat.Hitboxes
 
         public override void Hit(HitData data)
         {
-            foreach (HurtboxCollider hurtbox in m_hurtboxes)
-            {
-                hurtbox.Hit(data);
-            }
+            
         }
 
         public override void OnGroupHit(HitData data, HurtboxCollider hit)

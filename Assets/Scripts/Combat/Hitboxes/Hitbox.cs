@@ -5,11 +5,15 @@ namespace Stirge.Combat.Hitboxes
     public abstract class Hitbox : MonoBehaviour
     {
         [SerializeField] protected CombatEntity m_owner;
-
         protected SerializedHitboxData m_data;
-
+        protected HitboxGroup m_group;
         private bool m_isActive = false;
-        public bool isActive
+
+        protected SerializedHitboxData data => m_data;
+        protected HitboxGroup group => m_group;
+
+        public CombatEntity Owner => m_owner;
+        public bool IsActive
         {
             get => m_isActive;
             set
@@ -18,17 +22,36 @@ namespace Stirge.Combat.Hitboxes
                 {
                     m_isActive = value;
                     if (value)
-                        EnableHitbox();
+                        Enable();
                     else
-                        DisableHitbox();
+                        Disable();
                 }
             }
         }
 
-        public CombatEntity Owner => m_owner;
+        public event System.Action<HitData> OnHit;
 
-        public abstract void InitHitbox(SerializedHitboxData hitboxData);
-        protected abstract void EnableHitbox();
-        protected abstract void DisableHitbox();
+        public void Init(SerializedHitboxData data, CombatEntity owner, HitboxGroup group)
+        {
+            SetOwner(owner);
+            SetGroup(group);
+            SetData(data);
+        }
+        protected abstract void Hit(HurtboxCollider target);
+        public abstract void OnGroupHit(HitData data, HitboxCollider hit);
+        protected abstract void Enable();
+        protected abstract void Disable();
+        public abstract void SetData(SerializedHitboxData hitboxData);
+        public abstract void SetOwner(CombatEntity owner);
+        public abstract void SetGroup(HitboxGroup group);
+
+        protected void InvokeOnHitEvent(HitData data)
+        {
+            OnHit?.Invoke(data);
+        }
+
+#if UNITY_EDITOR
+        public abstract void OnDrawGizmosSelected();
+#endif
     }
 }

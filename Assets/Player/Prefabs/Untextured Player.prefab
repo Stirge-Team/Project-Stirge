@@ -382,9 +382,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6421348844174392268}
-  - component: {fileID: 4389089243028062809}
   - component: {fileID: 9206215865540436138}
   - component: {fileID: 5926384055936143641}
+  - component: {fileID: 4389089243028062809}
   m_Layer: 7
   m_Name: Hurtbox
   m_TagString: Untagged
@@ -401,39 +401,12 @@ Transform:
   m_GameObject: {fileID: 5877984797420984560}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1.692}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2202064621031587732}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!54 &4389089243028062809
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5877984797420984560}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 1
-  m_Interpolate: 0
-  m_Constraints: 0
-  m_CollisionDetection: 0
 --- !u!114 &9206215865540436138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -467,9 +440,36 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 1.84
+  m_Height: 1.5
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &4389089243028062809
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877984797420984560}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &6050839656796171245
 GameObject:
   m_ObjectHideFlags: 0
@@ -575,7 +575,7 @@ PlayableDirector:
   - key: {fileID: 6674671388039720424, guid: ee36883b83525af4a945f6d6accdae99, type: 2}
     value: {fileID: 3191918945730973949}
   - key: {fileID: 1541820574794891578, guid: ee36883b83525af4a945f6d6accdae99, type: 2}
-    value: {fileID: 0}
+    value: {fileID: 626311412787737378}
   m_ExposedReferences:
     m_References: []
 --- !u!136 &6330139077499344260
@@ -593,7 +593,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -2056,7 +2056,7 @@ MonoBehaviour:
   m_anim: {fileID: 2965714533324031407}
   m_rb: {fileID: 7438401560705065281}
   m_col: {fileID: 6330139077499344260}
-  m_hurtbox: {fileID: 0}
+  m_hurtbox: {fileID: 9206215865540436138}
   m_defaultGroundedMovementState: 0
   m_defaultAerialMovementState: 0
   m_groundedMovementProperties: {fileID: 11400000, guid: 6d25c5ef176f1993d929c3d38c71b4cf, type: 2}

@@ -8,7 +8,7 @@ using UnityEditor;
 
 namespace Stirge.Combat.Hitboxes
 {
-    [RequireComponent(typeof(Rigidbody), typeof(Collider))]
+    //[RequireComponent(typeof(Rigidbody), typeof(Collider))]
     public class HurtboxCollider : Hurtbox
     {
         /// <summary>
@@ -32,20 +32,29 @@ namespace Stirge.Combat.Hitboxes
 
         public override void Init(SerializedHurtboxData hurtboxData, HurtboxGroup group = null)
         {
+            if (m_owner == null)
+            {
+                Debug.LogError($"Please provide a reference to the owner of this {nameof(HurtboxCollider)}!", this);
+                enabled = false;
+                return;
+            }
+
             m_data = hurtboxData;
-            m_group = group;
+            if (group != null)
+                m_group = group;
         }
 
         protected override void Disable()
         {
-            throw new System.NotImplementedException();
+            gameObject.SetActive(false);
         }
 
         protected override void Enable()
         {
-            throw new System.NotImplementedException();
+            gameObject.SetActive(true);
         }
 
+#if UNITY_EDITOR
         private void OnValidate()
         {
             if (TryGetComponent(out Rigidbody rb))
@@ -55,18 +64,25 @@ namespace Stirge.Combat.Hitboxes
                 if (rb.useGravity)
                     rb.useGravity = false;
             }
+            else
+            {
+                gameObject.AddComponent<Rigidbody>();
+            }
 
             if (TryGetComponent(out Collider col))
             {
                 if (!col.isTrigger)
                     col.isTrigger = true;
             }
+            else
+            {
+                gameObject.AddComponent<CapsuleCollider>();
+            }
         }
 
-#if UNITY_EDITOR
         public override void OnDrawGizmosSelected()
         {
-            // TODO: Draw EVERY Collider, not just the first one found
+            // TODO: Draw EVERY Collider on this GameObject, not just the first one found
             if (enabled && TryGetComponent(out Collider col))
             {
                 if (col is CapsuleCollider capsule)

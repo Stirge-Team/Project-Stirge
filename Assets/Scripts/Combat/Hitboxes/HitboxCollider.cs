@@ -4,9 +4,10 @@ using UnityEngine;
 namespace Stirge.Combat.Hitboxes
 {
     using Sound;
+    using Stirge.Tools;
     using UtilityAI;
 
-    [RequireComponent(typeof(Collider))]
+    //[RequireComponent(typeof(Collider))]
     public class HitboxCollider : Hitbox
     {
         private Vector3 m_lastPos;
@@ -30,7 +31,7 @@ namespace Stirge.Combat.Hitboxes
             {
                 //add collider to list of collided objects
                 m_savedColliders.Add(other);
-                OnHit(target);
+                Hit(target);
             }
         }
 
@@ -38,12 +39,7 @@ namespace Stirge.Combat.Hitboxes
         {
             // keep this check in Start as this may be part of a HitboxGroup,
             // which assigns its owner to all of its HitboxColliders in Awake, which will happen before this check
-            if (m_owner == null)
-            {
-                Debug.LogError($"{nameof(HitboxCollider)} '{name}' has a null reference for property '{nameof(m_owner)}'. Please assign it!", this);
-                enabled = false;
-                return;
-            }
+            
             m_lastPos = transform.position;
         }
 
@@ -54,11 +50,18 @@ namespace Stirge.Combat.Hitboxes
             m_lastPos = transform.position;
         }
 
-        public override void InitHitbox(SerializedHitboxData hitboxData)
+        public override void SetData(SerializedHitboxData hitboxData)
         {
+            if (m_owner == null)
+            {
+                Debug.LogError($"Please provide a reference to the owner of this {nameof(HitboxCollider)}!", this);
+                enabled = false;
+                return;
+            }
+
             m_data = hitboxData;
         }
-        protected override void EnableHitbox()
+        protected override void Enable()
         {
             gameObject.SetActive(true);
 
@@ -70,12 +73,12 @@ namespace Stirge.Combat.Hitboxes
             m_lastPos = transform.position;
             m_velocity = Vector3.zero;
         }
-        protected override void DisableHitbox()
+        protected override void Disable()
         {
             gameObject.SetActive(false);
         }
 
-        private void OnHit(HurtboxCollider target)
+        protected override void Hit(HurtboxCollider target)
         {
             List<Status> statusesToInflict = null;
             int statusCount = m_data.StatusInflictDatas.Length;
@@ -112,56 +115,77 @@ namespace Stirge.Combat.Hitboxes
 
             // do the onhit
             //hitTarget.Hit(m_owner, m_data, hitTarget.transform.position, m_velocity, statusesToInflict.ToArray());
-            HitData hitData = new HitData(m_owner, m_data.Damage, target.transform.position, m_velocity, statusesToInflict?.ToArray());
+            HitData hitData = new(m_owner, m_data.Damage, target.transform.position, m_velocity, statusesToInflict?.ToArray());
             target.Hit(hitData);
+            InvokeOnHitEvent(hitData);
         }
 
-        public void SetOwner(CombatEntity owner)
+        public override void OnGroupHit(HitData data, HitboxCollider hit)
+        {
+            
+        }
+
+        public override void SetOwner(CombatEntity owner)
         {
             m_owner = owner;
         }
 
+        public override void SetGroup(HitboxGroup group)
+        {
+            m_group = group;
+        }
+
 #if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (TryGetComponent(out Collider collider))
+            {
+                if (!collider.isTrigger)
+                    collider.isTrigger = true;
+            }
+            else
+            {
+                gameObject.AddComponent<CapsuleCollider>();
+            }
+        }
+
         private void OnDrawGizmos()
         {
-            if (enabled && TryGetComponent(out Collider col))
+            if (Application.isPlaying)
             {
-                Gizmos.matrix = transform.localToWorldMatrix;
-
+                // draw velocity vector
                 Gizmos.color = Color.red;
                 if (m_velocity != Vector3.zero)
                 {
-                    Gizmos.DrawLine(Vector3.zero, m_velocity);
-                    Gizmos.DrawSphere(m_velocity, .05f);
-                }
-
-                Gizmos.color = Color.paleGreen;
-                if (col is SphereCollider sphere)
-                {
-                    Gizmos.DrawWireSphere(sphere.center, sphere.radius);
-                }
-                else if (col is BoxCollider box)
-                {
-                    Gizmos.DrawWireCube(box.center, box.size);
-                }
-                else if (col is CapsuleCollider capsule)
-                {
-                    Vector3 pos = capsule.center;
-                    Vector3 up = pos + new Vector3(0f, capsule.height / 2f - capsule.radius);
-                    Vector3 down = pos + new Vector3(0f, -capsule.height / 2f + capsule.radius);
-                    float radius = capsule.radius;
-
-                    Gizmos.DrawWireSphere(up, radius);
-                    Gizmos.DrawLine(up + Vector3.right * radius, down + Vector3.right * radius);
-                    Gizmos.DrawLine(up - Vector3.right * radius, down - Vector3.right * radius);
-                    Gizmos.DrawLine(up + Vector3.forward * radius, down + Vector3.forward * radius);
-                    Gizmos.DrawLine(up - Vector3.forward * radius, down - Vector3.forward * radius);
-                    Gizmos.DrawWireSphere(down, radius);
+                    Vector3 p1 = Owner.Motor.GetPosition();
+                    Vector3 p2 = p1 + m_velocity;
+                    Gizmos.DrawLine(p1, p2);
+                    UnityEditor.Handles.SphereHandleCap(0, p2, Quaternion.LookRotation(m_velocity), 3f, EventType.Repaint);
+                    //Gizmos.DrawSphere(p2, .05f);
                 }
             }
         }
 
-       
+        public override void OnDrawGizmosSelected()
+        {
+            // TODO: Draw ALL Colliders on this GameObject
+            if (enabled && TryGetComponent(out Collider col))
+            {
+                Gizmos.color = Color.paleGreen;
+                if (col is SphereCollider sphere)
+                {
+                    StirgeGizmos.DrawWireSphere(sphere, transform.localToWorldMatrix, Color.orangeRed, 10f);
+                }
+                else if (col is BoxCollider box)
+                {
+                    StirgeGizmos.DrawWireBox(box, transform.localToWorldMatrix, Color.orangeRed, 10f);
+                }
+                else if (col is CapsuleCollider capsule)
+                {
+                    StirgeGizmos.DrawWireCapsule(capsule, transform.localToWorldMatrix, Color.orangeRed, 10f);
+                }
+            }
+        }
 #endif
     }
 }
