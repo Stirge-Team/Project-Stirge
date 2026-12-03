@@ -1317,7 +1317,7 @@ GameObject:
   - component: {fileID: 152337850}
   - component: {fileID: 152337849}
   - component: {fileID: 152337848}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PillarCollider#1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1726,7 +1726,7 @@ GameObject:
   - component: {fileID: 194745754}
   - component: {fileID: 194745756}
   - component: {fileID: 194745755}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PillarCollider#4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6001,7 +6001,7 @@ GameObject:
   - component: {fileID: 664451688}
   - component: {fileID: 664451690}
   - component: {fileID: 664451689}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PillarCollider#5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7851,7 +7851,7 @@ GameObject:
   - component: {fileID: 874636464}
   - component: {fileID: 874636466}
   - component: {fileID: 874636465}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PillarCollider#3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8747,7 +8747,7 @@ GameObject:
   - component: {fileID: 951829347}
   - component: {fileID: 951829349}
   - component: {fileID: 951829348}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PillarCollider#6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11892,7 +11892,7 @@ GameObject:
   - component: {fileID: 1390903707}
   - component: {fileID: 1390903709}
   - component: {fileID: 1390903708}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PillarCollider#2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18468,7 +18468,7 @@ GameObject:
   - component: {fileID: 2024334753}
   - component: {fileID: 2024334755}
   - component: {fileID: 2024334754}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: PillarCollider#7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
