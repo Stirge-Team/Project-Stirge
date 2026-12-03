@@ -4,6 +4,7 @@ using UnityEngine.AI;
 namespace Stirge.UtilityAI
 {
     using Combat;
+    using System.Collections;
 
     public class UtilityEnemyMotor : CombatEntityMotor
     {
@@ -20,7 +21,6 @@ namespace Stirge.UtilityAI
 
         // animation properties
         private int m_deathAnimationStateHash;
-
         private int m_isGroundedPropertyHash;
         private int m_speedPropertyHash;
         private int m_isPerformingActionPropertyHash;
@@ -38,7 +38,6 @@ namespace Stirge.UtilityAI
             m_enemy = (UtilityEnemy)Entity;
 
             m_deathAnimationStateHash = Animator.StringToHash(m_deathAnimationStateName);
-
             m_isGroundedPropertyHash = Animator.StringToHash(m_isGroundedPropertyName);
             m_speedPropertyHash = Animator.StringToHash(m_speedPropertyName);
             m_isPerformingActionPropertyHash = Animator.StringToHash(m_isPerformingActionPropertyName);
@@ -124,7 +123,7 @@ namespace Stirge.UtilityAI
 
         protected override void OnBecomeGrounded()
         {
-            if (m_enemy.IsPerformingAction)
+            if (m_enemy.IsPerformingAction || m_enemy.IsStunned)
             {
                 // no sliding from knockback if still actioning
                 ResetVelocity();
@@ -139,7 +138,7 @@ namespace Stirge.UtilityAI
         protected override void OnBecomeNotGrounded()
         {
             if (!m_enemy.IsPerformingAction)
-                SetMovementState(MotorMovementState.Velocity);
+                SetMovementState(defaultAerialMovementState);
 
             animator.SetBool(m_isGroundedPropertyHash, false);
         }
@@ -207,6 +206,25 @@ namespace Stirge.UtilityAI
         }
         #endregion
 
+        #region Knockdown
+        public override void StartKnockdown(float duration)
+        {
+            //animator.Play(m_knockdownStateHash, 0, 0f);
+
+            StartCoroutine(KnockdownCountdown());
+
+            // animator.ResetTrigger(m_getUpTriggerHash);
+
+            // NOTE: This can be optimised by tracking the Coroutine and stopping it if the Knockdown state is ended early or whatever
+            IEnumerator KnockdownCountdown()
+            {
+                yield return new WaitForSeconds(duration);
+                // play Get Up animation from Knockdown using this Trigger, which auto-transitions back to Locomation state
+                //animator.SetTrigger(m_getUpTriggerHash);
+            }
+        }
+        #endregion
+
         #region State
         protected override void OnMovementStateChangedToVelocity()
         {
@@ -226,7 +244,9 @@ namespace Stirge.UtilityAI
             SyncNavMeshAgentPosition();
             // no need to Set Destination as this happens in Sync
         }
+        #endregion
 
+        #region Actions
         protected override void OnActionStartInternal()
         {
             // set action bool

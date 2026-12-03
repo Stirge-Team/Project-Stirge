@@ -8,6 +8,7 @@ public class CameraOccluder : CinemachineExtension
     private float m_cameraSize = 0.2f;
     [SerializeField, Tooltip("What collision layers to include when checking camera occlusion.")]
     private LayerMask m_occlusionMasks;
+    [SerializeField] private bool m_debug = false;
 
     protected override void PostPipelineStageCallback(CinemachineVirtualCameraBase vcam, CinemachineCore.Stage stage, ref CameraState state, float deltaTime)
     {
@@ -33,17 +34,21 @@ public class CameraOccluder : CinemachineExtension
     {
         var direciton = cameraPos - lookAtPos;
         var targetDistance = direciton.magnitude;
-
-                Debug.DrawRay(lookAtPos + transform.up * m_cameraSize, direciton.normalized * targetDistance, Color.blueViolet);
-                Debug.DrawRay(lookAtPos - transform.up * m_cameraSize, direciton.normalized * targetDistance, Color.blueViolet);
-                Debug.DrawRay(lookAtPos + transform.right * m_cameraSize, direciton.normalized * targetDistance, Color.blueViolet);
-                Debug.DrawRay(lookAtPos - transform.right * m_cameraSize, direciton.normalized * targetDistance, Color.blueViolet);
-        
-        if(Physics.SphereCast(lookAtPos, m_cameraSize, direciton, out hitInfo, targetDistance, LayerMask))
-        //if (hits.Length > 0)
+        if (m_debug)
         {
-            Debug.Log($"Camera is blocked by {hitInfo.collider.name}.");
-            Debug.DrawRay(hitInfo.point, Vector3.up * 10, Color.green);
+            Debug.DrawRay(lookAtPos + transform.up * m_cameraSize, direciton.normalized * targetDistance, Color.blueViolet);
+            Debug.DrawRay(lookAtPos - transform.up * m_cameraSize, direciton.normalized * targetDistance, Color.blueViolet);
+            Debug.DrawRay(lookAtPos + transform.right * m_cameraSize, direciton.normalized * targetDistance, Color.blueViolet);
+            Debug.DrawRay(lookAtPos - transform.right * m_cameraSize, direciton.normalized * targetDistance, Color.blueViolet);
+        }
+        //if (hits.Length > 0)
+        if(Physics.SphereCast(lookAtPos, m_cameraSize, direciton, out hitInfo, targetDistance, LayerMask))
+        {
+            if (m_debug)
+            {
+                Debug.Log($"Camera is blocked by {hitInfo.collider.name}.");
+                Debug.DrawRay(hitInfo.point, Vector3.up * 10, Color.green);
+            }
             //use the first object between the player and camera
             //move away from the object equal to m_cameraSize
             return hitInfo.point + hitInfo.normal * m_cameraSize;

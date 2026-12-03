@@ -22,7 +22,7 @@ namespace Stirge.AttackTimeline.HitboxTrack
             if (m_boundHitbox == null)
             {
                 m_boundHitbox = playerData as Hitbox;
-                m_boundObjectInitialStateIsActive = m_boundHitbox != null && m_boundHitbox.isActive;
+                m_boundObjectInitialStateIsActive = m_boundHitbox != null && m_boundHitbox.IsActive;
             }
 
             if (m_boundHitbox == null)
@@ -41,7 +41,7 @@ namespace Stirge.AttackTimeline.HitboxTrack
             }
 
             // change the active state
-            m_boundHitbox.isActive = hasInput;
+            m_boundHitbox.IsActive = hasInput;
         }
 
         public override void OnPlayableDestroy(Playable playable)
@@ -49,7 +49,7 @@ namespace Stirge.AttackTimeline.HitboxTrack
             if (m_boundHitbox == null)
                 return;
 
-            m_boundHitbox.isActive = m_boundObjectInitialStateIsActive;
+            m_boundHitbox.IsActive = m_boundObjectInitialStateIsActive;
         }
     }
 }
