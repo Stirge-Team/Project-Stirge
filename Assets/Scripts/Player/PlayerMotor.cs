@@ -72,11 +72,13 @@ namespace Stirge.Player
 
         protected override void OnEnableInternal()
         {
-            m_player.Motor.Hurtbox.OnHit += OnHit;
+            foreach (Hurtbox hurtbox in Hurtboxes)
+                hurtbox.OnHit += OnHit;
         }
         protected override void OnDisableInternal()
         {
-            m_player.Motor.Hurtbox.OnHit -= OnHit;
+            foreach (Hurtbox hurtbox in Hurtboxes)
+                hurtbox.OnHit -= OnHit;
         }
         #endregion
 

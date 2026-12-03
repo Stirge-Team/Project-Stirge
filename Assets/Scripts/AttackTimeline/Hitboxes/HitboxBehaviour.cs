@@ -9,6 +9,8 @@ namespace Stirge.AttackTimeline.HitboxTrack
     [Serializable]
     public class HitboxBehaviour : PlayableBehaviour
     {
+        [Tooltip("Should the existing HitboxData on the HitboxCollider be overriden with this one?")]
+        [SerializeField] private bool m_overrideData = true;
         [SerializeField] private SerializedHitboxData m_hitboxData;
 
         private Hitbox m_boundHitbox;
@@ -21,7 +23,7 @@ namespace Stirge.AttackTimeline.HitboxTrack
 
         public override void ProcessFrame(Playable playable, FrameData info, object playerData)
         {
-            if (m_initialised)
+            if (!m_overrideData || m_initialised)
                 return;
 
             if (m_boundHitbox == null)
@@ -38,6 +40,9 @@ namespace Stirge.AttackTimeline.HitboxTrack
             m_initialised = true;
         }
 
+        /// <summary>
+        /// necessary?
+        /// </summary>
         public void SetBoundHitbox(Hitbox hitbox)
         {
             m_boundHitbox = hitbox;

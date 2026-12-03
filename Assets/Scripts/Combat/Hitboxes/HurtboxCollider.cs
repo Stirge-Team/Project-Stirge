@@ -1,47 +1,57 @@
 using UnityEngine;
 using Stirge.Tools;
 
-
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
-
 namespace Stirge.Combat.Hitboxes
 {
-    //[RequireComponent(typeof(Rigidbody), typeof(Collider))]
+    [RequireComponent(typeof(Rigidbody), typeof(Collider))]
     public class HurtboxCollider : Hurtbox
     {
-        /// <summary>
-        /// Called when a <see cref="Hittable"/> object is hit by a <see cref="HitboxCollider"/>.
-        /// </summary>
-        public override void Hit(HitData data)
-        {
-            Owner.OnHit(data);
-            InvokeOnHitEvent(data);
+        private HurtboxGroup m_group;
 
-            if (m_group != null)
+        public HurtboxGroup Group => m_group;
+
+        public override event OnHitEvent OnHit
+        {
+            add
             {
-                m_group.OnGroupHit(data, this);
+                if (m_group == null)
+                    m_onHit += value;
+                else
+                    m_group.OnHit += value;
+            }
+            remove
+            {
+                if (m_group == null)
+                    m_onHit += value;
+                else
+                    m_group.OnHit += value;
             }
         }
 
-        public override void OnGroupHit(HitData data, HurtboxCollider hit)
+        public override void SetData(SerializedHurtboxData hurtboxData)
         {
-
+            m_data = hurtboxData;
         }
 
-        public override void Init(SerializedHurtboxData hurtboxData, HurtboxGroup group = null)
+        public virtual void Hit(HitData data)
         {
-            if (m_owner == null)
+            if (Owner == null)
             {
                 Debug.LogError($"Please provide a reference to the owner of this {nameof(HurtboxCollider)}!", this);
                 enabled = false;
                 return;
             }
 
-            m_data = hurtboxData;
-            if (group != null)
-                m_group = group;
+            Owner.OnHit(data);
+            if (m_group != null) // ??
+                m_group.OnGroupHit(data, this);
+
+            InvokeOnHitEvent(data);
+        }
+
+        public override void OnGroupHit(HitData data, HurtboxCollider hit)
+        {
+
         }
 
         protected override void Disable()
@@ -54,7 +64,21 @@ namespace Stirge.Combat.Hitboxes
             gameObject.SetActive(true);
         }
 
+        public override void InvokeOnHitEvent(HitData data)
+        {
+            if (m_group == null)
+                base.InvokeOnHitEvent(data);
+            else
+                m_group.InvokeOnHitEvent(data);
+        }
+
 #if UNITY_EDITOR
+        public override void SetProperties(CombatEntity owner, HurtboxGroup group)
+        {
+            m_owner = owner;
+            m_group = group;
+        }
+
         private void OnValidate()
         {
             if (TryGetComponent(out Rigidbody rb))
@@ -64,23 +88,15 @@ namespace Stirge.Combat.Hitboxes
                 if (rb.useGravity)
                     rb.useGravity = false;
             }
-            else
-            {
-                gameObject.AddComponent<Rigidbody>();
-            }
 
             if (TryGetComponent(out Collider col))
             {
                 if (!col.isTrigger)
                     col.isTrigger = true;
             }
-            else
-            {
-                gameObject.AddComponent<CapsuleCollider>();
-            }
         }
 
-        public override void OnDrawGizmosSelected()
+        public override void DrawGizmos()
         {
             // TODO: Draw EVERY Collider on this GameObject, not just the first one found
             if (enabled && TryGetComponent(out Collider col))

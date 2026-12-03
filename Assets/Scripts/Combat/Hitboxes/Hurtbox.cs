@@ -4,18 +4,14 @@ namespace Stirge.Combat.Hitboxes
 {
     public abstract class Hurtbox : MonoBehaviour
     {
-        /// <summary>
-        /// Add to this Event to perform logic when this <see cref="Hittable"/> is hit.<br/>
-        /// </summary>
-        public event System.Action<HitData> OnHit;
-
         [SerializeField] protected CombatEntity m_owner;
-
-        protected SerializedHurtboxData m_data;
-        protected HurtboxGroup m_group;
-
+        [SerializeField] protected SerializedHurtboxData m_data;
         private bool m_isActive = false;
-        public bool isActive
+
+        public CombatEntity Owner => m_owner;
+        public SerializedHurtboxData Data => m_data;
+
+        public bool IsActive
         {
             get => m_isActive;
             set
@@ -31,34 +27,39 @@ namespace Stirge.Combat.Hitboxes
             }
         }
 
-        public CombatEntity Owner => m_owner;
+        public delegate void OnHitEvent(HitData data);
+        /// <summary>
+        /// Add to this Event to perform logic when this is hit.<br/>
+        /// </summary>
+        protected event OnHitEvent m_onHit;
+        public virtual event OnHitEvent OnHit
+        {
+            add { m_onHit += value; }
+            remove { m_onHit -= value; }
+        }
 
-        public abstract void Init(SerializedHurtboxData hurtboxData, HurtboxGroup group);
+        public abstract void SetData(SerializedHurtboxData data);
         /// <summary>
-        /// Call to "Hit" this HurtboxCollider.
+        /// Implement to perform logic when a HurtboxCollider that is within the same HurtboxGroup as this is Hit.
         /// </summary>
         /// <param name="data"></param>
-        public abstract void Hit(HitData data);
-        /// <summary>
-        /// Message called when a HurtboxCollider that is within the same HurtboxGroup as this HurtboxCollider is Hit.
-        /// </summary>
-        /// <param name="data"></param>
-        /// <param name="hit"></param>
+        /// <param name="hit">The HurtboxCollider that was Hit.</param>
         public abstract void OnGroupHit(HitData data, HurtboxCollider hit);
         protected abstract void Enable();
         protected abstract void Disable();
-
-        protected void InvokeOnHitEvent(HitData data)
+        public virtual void InvokeOnHitEvent(HitData data)
         {
-            OnHit?.Invoke(data);
-        }
-        public void SetOwner(CombatEntity owner)
-        {
-            m_owner = owner;
+            m_onHit?.Invoke(data);
         }
 
 #if UNITY_EDITOR
-        public abstract void OnDrawGizmosSelected();
+        public abstract void SetProperties(CombatEntity owner, HurtboxGroup group);
+        protected void OnDrawGizmosSelected()
+        {
+            if (UnityEditor.Selection.activeGameObject == gameObject)
+                DrawGizmos();
+        }
+        public abstract void DrawGizmos();
 #endif
     }
 }

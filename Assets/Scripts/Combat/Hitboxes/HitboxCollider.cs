@@ -7,14 +7,34 @@ namespace Stirge.Combat.Hitboxes
     using Stirge.Tools;
     using UtilityAI;
 
-    //[RequireComponent(typeof(Collider))]
+    [RequireComponent(typeof(Collider))]
     public class HitboxCollider : Hitbox
     {
+        private HitboxGroup m_group;
+
         private Vector3 m_lastPos;
         private Vector3 m_velocity;
 
-        private readonly List<Collider> m_savedColliders = new();
-        private readonly Dictionary<Hurtbox, List<int>> m_appliedStatuses = new();
+        public HitboxGroup Group => m_group;
+        public override List<Hurtbox> SavedHurtboxes => m_group == null ? base.SavedHurtboxes : m_group.SavedHurtboxes;
+
+        public override event OnHitEvent OnHit
+        {
+            add
+            {
+                if (m_group == null)
+                    m_onHit += value;
+                else
+                    m_group.OnHit += value;
+            }
+            remove
+            {
+                if (m_group == null)
+                    m_onHit -= value;
+                else
+                    m_group.OnHit -= value;
+            }
+        }
 
         private void OnTriggerStay(Collider other)
         {
@@ -22,28 +42,28 @@ namespace Stirge.Combat.Hitboxes
             if (!(((1 << other.gameObject.layer) & m_data.CollisionMask) != 0))
                 return;
 
-            //prevent repeat collisions
-            if (m_savedColliders.Contains(other))
-                return;
-
             // do OnHit Shtuff
-            if (other.TryGetComponent(out HurtboxCollider target))
+            if (other.TryGetComponent(out HurtboxCollider hit))
             {
-                //add collider to list of collided objects
-                m_savedColliders.Add(other);
-                Hit(target);
+                // Hurtboxes in the same group count as the same Hurtbox
+                // check if already hit by this attack
+                Hurtbox target = hit.Group == null ? hit : hit.Group;
+
+                if (SavedHurtboxes.Contains(target))
+                    return;
+
+                // add Hurtbox to saved list
+                SavedHurtboxes.Add(target);
+                Hit(hit);
             }
         }
 
         private void Start()
         {
-            // keep this check in Start as this may be part of a HitboxGroup,
-            // which assigns its owner to all of its HitboxColliders in Awake, which will happen before this check
-            
             m_lastPos = transform.position;
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             m_velocity = transform.position - m_lastPos;
 
@@ -52,6 +72,11 @@ namespace Stirge.Combat.Hitboxes
 
         public override void SetData(SerializedHitboxData hitboxData)
         {
+            m_data = hitboxData;
+        }
+
+        public void Hit(HurtboxCollider hit)
+        {
             if (m_owner == null)
             {
                 Debug.LogError($"Please provide a reference to the owner of this {nameof(HitboxCollider)}!", this);
@@ -59,15 +84,56 @@ namespace Stirge.Combat.Hitboxes
                 return;
             }
 
-            m_data = hitboxData;
+            CombatEntity targetOwner = hit.Owner;
+
+            // Create Statuses to apply
+            Status[] statusesToInflict;
+            int statusCount = m_data.StatusInflictDatas.Length;
+            if (statusCount > 0)
+            {
+                List<Status> statuses = new();
+                for (int i = 0; i < statusCount; i++)
+                {
+                    StatusInflictData inflictData = m_data.StatusInflictDatas[i];
+
+                    // create the status and set it up with the Inflict Data
+                    Status toInflict = m_owner.CreateRuntimeStatusFromCurrentActionAtIndex(inflictData.StatusActionIndex);
+                    toInflict.Setup(inflictData);
+                    statuses.Add(toInflict);
+                }
+                statusesToInflict = statuses.ToArray();
+            }
+            else
+            {
+                statusesToInflict = null;
+            }
+
+            // camera shake, hitstop, and sfx
+            if (m_data.CameraShakePreset != null) m_data.CameraShakePreset.TriggerScreenShake();
+            if (m_data.HitstopPreset != null) m_data.HitstopPreset.TriggerHitstop();
+            if (m_data.HitSound != null) SoundManager.Instance.PlaySoundClipAtPosition(m_data.HitSound, m_owner.transform.position);
+
+            // do the onhit
+            //hitTarget.Hit(m_owner, m_data, hitTarget.transform.position, m_velocity, statusesToInflict.ToArray());
+            HitData hitData = new(m_owner, targetOwner, m_data.Damage, transform.position, m_velocity, statusesToInflict);
+            hit.Hit(hitData);
+            if (m_group != null)
+                m_group.OnGroupHit(hitData, this);
+            InvokeOnHitEvent(hitData);
         }
+
+        public override void OnGroupHit(HitData data, HitboxCollider hit)
+        {
+            // do stuff here
+        }
+
         protected override void Enable()
         {
             gameObject.SetActive(true);
 
             //reset collided objects
-            m_savedColliders.Clear();
-            m_appliedStatuses.Clear();
+            if (m_group == null)
+                SavedHurtboxes.Clear();
 
             //reset vectors
             m_lastPos = transform.position;
@@ -78,74 +144,27 @@ namespace Stirge.Combat.Hitboxes
             gameObject.SetActive(false);
         }
 
-        protected override void Hit(HurtboxCollider target)
+        public override void InvokeOnHitEvent(HitData data)
         {
-            List<Status> statusesToInflict = null;
-            int statusCount = m_data.StatusInflictDatas.Length;
-            if (statusCount > 0)
-            {
-                statusesToInflict = new();
-                for (int i = 0; i < statusCount; i++)
-                {
-                    // if the Status at this index has already been inflicted on this Hittable and should only be inflicted once, skip
-                    // We use the index of the StatusInflictData from the HitboxData because multiple of those Statuses may inflict the same Status but in different ways
-                    if (m_appliedStatuses.ContainsKey(target) && m_appliedStatuses[target].Contains(i))
-                        continue;
-
-                    // if the Status at this index should only be inflicted once, add its index to the tracking list
-                    StatusInflictData inflictData = m_data.StatusInflictDatas[i];
-                    if (inflictData.InflictOnlyOnce)
-                    {
-                        // create Dictionary entry for this Hittable if it doesn't exist
-                        m_appliedStatuses.TryAdd(target, new());
-                        m_appliedStatuses[target].Add(i);
-                    }
-
-                    // create the status and set it up with the Inflict Data
-                    Status toInflict = m_owner.CreateRuntimeStatusFromCurrentActionAtIndex(inflictData.StatusActionIndex);
-                    toInflict.Setup(inflictData);
-                    statusesToInflict.Add(toInflict);
-                }
-            }
-
-            // camera shake, hitstop, and sfx
-            if (m_data.CameraShakePreset != null) m_data.CameraShakePreset.TriggerScreenShake();
-            if (m_data.HitstopPreset != null) m_data.HitstopPreset.TriggerHitstop();
-            if (m_data.HitSound != null) SoundManager.Instance.PlaySoundClipAtPosition(m_data.HitSound, m_owner.transform.position);
-
-            // do the onhit
-            //hitTarget.Hit(m_owner, m_data, hitTarget.transform.position, m_velocity, statusesToInflict.ToArray());
-            HitData hitData = new(m_owner, m_data.Damage, target.transform.position, m_velocity, statusesToInflict?.ToArray());
-            target.Hit(hitData);
-            InvokeOnHitEvent(hitData);
-        }
-
-        public override void OnGroupHit(HitData data, HitboxCollider hit)
-        {
-            
-        }
-
-        public override void SetOwner(CombatEntity owner)
-        {
-            m_owner = owner;
-        }
-
-        public override void SetGroup(HitboxGroup group)
-        {
-            m_group = group;
+            if (m_group == null)
+                base.InvokeOnHitEvent(data);
+            else
+                m_group.InvokeOnHitEvent(data);
         }
 
 #if UNITY_EDITOR
+        public override void SetProperties(CombatEntity owner, HitboxGroup group)
+        {
+            m_owner = owner;
+            m_group = group;
+        }
+
         private void OnValidate()
         {
-            if (TryGetComponent(out Collider collider))
+            if (TryGetComponent(out Collider col))
             {
-                if (!collider.isTrigger)
-                    collider.isTrigger = true;
-            }
-            else
-            {
-                gameObject.AddComponent<CapsuleCollider>();
+                if (!col.isTrigger)
+                    col.isTrigger = true;
             }
         }
 
@@ -166,7 +185,7 @@ namespace Stirge.Combat.Hitboxes
             }
         }
 
-        public override void OnDrawGizmosSelected()
+        public override void DrawGizmos()
         {
             // TODO: Draw ALL Colliders on this GameObject
             if (enabled && TryGetComponent(out Collider col))
@@ -185,8 +204,8 @@ namespace Stirge.Combat.Hitboxes
                     StirgeGizmos.DrawWireCapsule(capsule, transform.localToWorldMatrix, Color.orangeRed, 10f);
                 }
             }
+            ;
         }
 #endif
     }
 }
-

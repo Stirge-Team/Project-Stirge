@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Stirge.Combat.Hitboxes
@@ -8,13 +9,6 @@ namespace Stirge.Combat.Hitboxes
 
         public override void SetData(SerializedHitboxData hitboxData)
         {
-            if (Owner == null)
-            {
-                Debug.LogError($"Please provide a reference to the owner of this {nameof(HitboxGroup)}!", this);
-                enabled = false;
-                return;
-            }
-
             foreach (HitboxCollider hitbox in m_hitboxes)
             {
                 hitbox.SetData(hitboxData);
@@ -22,8 +16,11 @@ namespace Stirge.Combat.Hitboxes
         }
         protected override void Enable()
         {
+            // reset collided objects
+            SavedHurtboxes.Clear();
             foreach (HitboxCollider hitbox in m_hitboxes)
             {
+                hitbox.SetProperties(Owner, this);
                 hitbox.IsActive = true;
             }
         }
@@ -35,44 +32,47 @@ namespace Stirge.Combat.Hitboxes
             }
         }
 
-        protected override void Hit(HurtboxCollider target)
-        {
-            
-        }
-
         public override void OnGroupHit(HitData data, HitboxCollider hit)
         {
+            if (Owner == null)
+            {
+                Debug.LogError($"Please provide a reference to the owner of this {nameof(HitboxGroup)}!", this);
+                enabled = false;
+                return;
+            }
+
             foreach (HitboxCollider hitbox in m_hitboxes)
             {
-                if (hitbox != hit)
+                if (hitbox != hit) // ??
                     hitbox.OnGroupHit(data, hit);
             }
         }
 
-        public override void SetOwner(CombatEntity owner)
-        {
-            m_owner = owner;
-            foreach (HitboxCollider hitbox in m_hitboxes)
-            {
-                hitbox.SetOwner(owner);
-            }
-        }
-
-        public override void SetGroup(HitboxGroup group)
-        {
-            m_group = group;
-            foreach (HitboxCollider hitbox in m_hitboxes)
-            {
-                hitbox.SetGroup(this);
-            }
-        }
-
 #if UNITY_EDITOR
-        public override void OnDrawGizmosSelected()
+        private void OnValidate()
         {
             foreach (HitboxCollider hitbox in m_hitboxes)
             {
-                hitbox.OnDrawGizmosSelected();
+                if (hitbox != null)
+                    hitbox.SetProperties(Owner, this);
+            }
+        }
+
+        public override void SetProperties(CombatEntity owner, HitboxGroup group)
+        {
+            foreach (HitboxCollider hitbox in m_hitboxes)
+            {
+                if (hitbox != null)
+                    hitbox.SetProperties(owner, this);
+            }
+        }
+
+        public override void DrawGizmos()
+        {
+            foreach (HitboxCollider hitbox in m_hitboxes)
+            {
+                if (hitbox != null)
+                    hitbox.DrawGizmos();
             }
         }
     }
