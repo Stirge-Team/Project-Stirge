@@ -40,6 +40,8 @@ namespace Stirge.UtilityAI.Statuses
             };
             Vector3 knockback = direction * m_strength;
             target.Motor.SetVelocity(knockback);
+
+            target.Motor.onBecomeGrounded += OnTargetBecomeGrounded;
         }
 
         public override void OnUpdate(CombatEntity target)
@@ -50,6 +52,15 @@ namespace Stirge.UtilityAI.Statuses
         protected override void OnClearInternal(CombatEntity target)
         {
             
+        }
+
+        private void OnTargetBecomeGrounded(CombatEntity target)
+        {
+            // knockdown logic here
+            target.Motor.StartKnockdown(Duration);
+            //Debug.Log("Landed"); // double check using this log if called at right time, when landing after being knocked back
+
+            target.Motor.onBecomeGrounded -= OnTargetBecomeGrounded;
         }
 
         public enum LocalTo
