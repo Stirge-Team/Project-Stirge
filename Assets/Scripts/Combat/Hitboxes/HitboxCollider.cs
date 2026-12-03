@@ -161,10 +161,14 @@ namespace Stirge.Combat.Hitboxes
 
         private void OnValidate()
         {
-            if (TryGetComponent(out Collider col))
+            Collider[] cols = GetComponents<Collider>();
+            if (cols != null && cols.Length > 0)
             {
-                if (!col.isTrigger)
-                    col.isTrigger = true;
+                foreach (Collider col in cols)
+                {
+                    if (!col.isTrigger)
+                        col.isTrigger = true;
+                }
             }
         }
 
@@ -187,24 +191,25 @@ namespace Stirge.Combat.Hitboxes
 
         public override void DrawGizmos()
         {
-            // TODO: Draw ALL Colliders on this GameObject
-            if (enabled && TryGetComponent(out Collider col))
+            if (enabled)
             {
-                Gizmos.color = Color.paleGreen;
-                if (col is SphereCollider sphere)
+                Collider[] cols = GetComponents<Collider>();
+                foreach (Collider col in cols)
                 {
-                    StirgeGizmos.DrawWireSphere(sphere, transform.localToWorldMatrix, Color.orangeRed, 10f);
-                }
-                else if (col is BoxCollider box)
-                {
-                    StirgeGizmos.DrawWireBox(box, transform.localToWorldMatrix, Color.orangeRed, 10f);
-                }
-                else if (col is CapsuleCollider capsule)
-                {
-                    StirgeGizmos.DrawWireCapsule(capsule, transform.localToWorldMatrix, Color.orangeRed, 10f);
+                    if (col is SphereCollider sphere)
+                    {
+                        StirgeGizmos.DrawWireSphere(sphere, transform.localToWorldMatrix, Color.orangeRed, 10f);
+                    }
+                    else if (col is BoxCollider box)
+                    {
+                        StirgeGizmos.DrawWireBox(box, transform.localToWorldMatrix, Color.orangeRed, 10f);
+                    }
+                    else if (col is CapsuleCollider capsule)
+                    {
+                        StirgeGizmos.DrawWireCapsule(capsule, transform.localToWorldMatrix, Color.orangeRed, 10f);
+                    }
                 }
             }
-            ;
         }
 #endif
     }

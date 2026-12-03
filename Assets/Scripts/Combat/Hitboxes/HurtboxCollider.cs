@@ -89,29 +89,36 @@ namespace Stirge.Combat.Hitboxes
                     rb.useGravity = false;
             }
 
-            if (TryGetComponent(out Collider col))
+            Collider[] cols = GetComponents<Collider>();
+            if (cols != null && cols.Length > 0)
             {
-                if (!col.isTrigger)
-                    col.isTrigger = true;
+                foreach (Collider col in cols)
+                {
+                    if (!col.isTrigger)
+                        col.isTrigger = true;
+                }
             }
         }
 
         public override void DrawGizmos()
         {
-            // TODO: Draw EVERY Collider on this GameObject, not just the first one found
-            if (enabled && TryGetComponent(out Collider col))
+            if (enabled)
             {
-                if (col is CapsuleCollider capsule)
+                Collider[] cols = GetComponents<Collider>();
+                foreach (Collider col in cols)
                 {
-                    StirgeGizmos.DrawWireCapsule(capsule, transform.localToWorldMatrix, Color.cornflowerBlue, 10f);
-                }
-                else if (col is SphereCollider sphere)
-                {
-                    StirgeGizmos.DrawWireSphere(sphere, transform.localToWorldMatrix, Color.cornflowerBlue, 10f);
-                }
-                else if (col is BoxCollider box)
-                {
-                    StirgeGizmos.DrawWireBox(box.center, box.size, transform.localToWorldMatrix, Color.cornflowerBlue, 10f);
+                    if (col is CapsuleCollider capsule)
+                    {
+                        StirgeGizmos.DrawWireCapsule(capsule, transform.localToWorldMatrix, Color.cornflowerBlue, 10f);
+                    }
+                    else if (col is SphereCollider sphere)
+                    {
+                        StirgeGizmos.DrawWireSphere(sphere, transform.localToWorldMatrix, Color.cornflowerBlue, 10f);
+                    }
+                    else if (col is BoxCollider box)
+                    {
+                        StirgeGizmos.DrawWireBox(box.center, box.size, transform.localToWorldMatrix, Color.cornflowerBlue, 10f);
+                    }
                 }
             }
         }
