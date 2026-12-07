@@ -41,6 +41,7 @@ namespace Stirge.Combat
         [SerializeField, Min(0f)] private float m_fallSpeedMultiplier;
 
         [Header("Sliding")]
+        [SerializeField] private LayerMask m_slideLayerMask = int.MaxValue;
         [SerializeField, Min(0f)] private float m_slopeSlipperyness = 5f;
 
         [Header("Grounded Check")]
@@ -392,7 +393,7 @@ namespace Stirge.Combat
                     out RaycastHit slideHit,
                     m_rb.rotation,
                     m_groundCheckDistance,
-                    ~0, // this is all layers, can be changed to specific layers later
+                    m_slideLayerMask,
                     QueryTriggerInteraction.Ignore))
                 {
                     m_slideObjectPosition = slideHit.collider.transform.position;
