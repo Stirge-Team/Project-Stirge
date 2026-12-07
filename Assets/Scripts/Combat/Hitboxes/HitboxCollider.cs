@@ -187,6 +187,11 @@ namespace Stirge.Combat.Hitboxes
                     //Gizmos.DrawSphere(p2, .05f);
                 }
             }
+            
+            if (gameObject.activeSelf)
+            {
+                DrawGizmos();
+            }
         }
 
         public override void DrawGizmos()
