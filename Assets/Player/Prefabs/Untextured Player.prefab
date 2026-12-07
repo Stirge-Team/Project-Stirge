@@ -249,6 +249,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stirge.Combat.Hitboxes.HitboxCollider
   m_owner: {fileID: 5169013462846126806}
+  m_data:
+    m_collisionMask:
+      serializedVersion: 2
+      m_Bits: 8
+    m_damage: 0
+    m_cameraShakePreset: {fileID: 0}
+    m_hitstopPreset: {fileID: 0}
+    m_hitSound: {fileID: 0}
+    m_statusInflictData: []
 --- !u!65 &2328459303785315505
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -373,6 +382,107 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LockSmith
   m_targetClients:
   - {fileID: 2202064621031587732}
+--- !u!1 &5877984797420984560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6421348844174392268}
+  - component: {fileID: 9206215865540436138}
+  - component: {fileID: 5926384055936143641}
+  - component: {fileID: 4389089243028062809}
+  m_Layer: 7
+  m_Name: Hurtbox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6421348844174392268
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877984797420984560}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2202064621031587732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9206215865540436138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877984797420984560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a253b669fc07d184a929fd9c38943b06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stirge.Combat.Hitboxes.HurtboxCollider
+  m_owner: {fileID: 5169013462846126806}
+  m_data:
+    m_collisionMask:
+      serializedVersion: 2
+      m_Bits: 8
+--- !u!136 &5926384055936143641
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877984797420984560}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1.5
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!54 &4389089243028062809
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5877984797420984560}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &6050839656796171245
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,7 +499,6 @@ GameObject:
   - component: {fileID: 796190690318032605}
   - component: {fileID: 351646950934871454}
   - component: {fileID: 8738539788031970495}
-  - component: {fileID: 6439765451115700352}
   - component: {fileID: 6128610353820571304}
   - component: {fileID: 6939048370140222085}
   - component: {fileID: 8344398047844486351}
@@ -415,6 +524,7 @@ Transform:
   m_Children:
   - {fileID: 2920074275117644985}
   - {fileID: 6235016950305770499}
+  - {fileID: 6421348844174392268}
   - {fileID: 6944877528334372493}
   - {fileID: 8690628947174447064}
   - {fileID: 3698517762039800196}
@@ -437,7 +547,6 @@ MonoBehaviour:
   m_health: {fileID: 8738539788031970495}
   m_director: {fileID: 8778068723582427885}
   m_input: {fileID: 351646950934871454}
-  m_camera: {fileID: 0}
   m_snappingMaxAngle: 90
   m_attackSnappingMask:
     serializedVersion: 2
@@ -479,7 +588,7 @@ PlayableDirector:
   - key: {fileID: 6674671388039720424, guid: ee36883b83525af4a945f6d6accdae99, type: 2}
     value: {fileID: 3191918945730973949}
   - key: {fileID: 1541820574794891578, guid: ee36883b83525af4a945f6d6accdae99, type: 2}
-    value: {fileID: 0}
+    value: {fileID: 626311412787737378}
   m_ExposedReferences:
     m_References: []
 --- !u!136 &6330139077499344260
@@ -527,7 +636,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 1
   m_Constraints: 112
@@ -757,19 +866,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &6439765451115700352
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6050839656796171245}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc2753d86d1c624408a2db60db52a9ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FrameFighter2.Hitbox.HitboxCollider
-  m_owner: {fileID: 5169013462846126806}
 --- !u!114 &6128610353820571304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -875,6 +971,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 383aa4136ba317842b86fb185199c922, type: 3}
       propertyPath: m_Name
       value: ANIM_MPC
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 383aa4136ba317842b86fb185199c922, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 383aa4136ba317842b86fb185199c922, type: 3}
       propertyPath: m_Controller
@@ -2034,6 +2134,8 @@ MonoBehaviour:
   m_anim: {fileID: 2965714533324031407}
   m_rb: {fileID: 7438401560705065281}
   m_col: {fileID: 6330139077499344260}
+  m_hurtboxes:
+  - {fileID: 9206215865540436138}
   m_defaultGroundedMovementState: 0
   m_defaultAerialMovementState: 0
   m_groundedMovementProperties: {fileID: 11400000, guid: 6d25c5ef176f1993d929c3d38c71b4cf, type: 2}
@@ -2082,7 +2184,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   m_speedPropertyName: Speed
-  m_isGroundedPropertyName: 
+  m_isGroundedPropertyName: IsGrounded
   m_hitstunAnimName: Hitstun
   m_deathAnimName: Death
 --- !u!95 &2965714533324031407

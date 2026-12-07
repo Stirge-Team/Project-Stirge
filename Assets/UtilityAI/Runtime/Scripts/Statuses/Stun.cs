@@ -26,7 +26,7 @@ namespace Stirge.UtilityAI.Statuses
 
         public override void OnUpdate(CombatEntity target)
         {
-            m_countdown -= Time.deltaTime;
+            
         }
 
         protected override void OnClearInternal(CombatEntity target)
@@ -36,13 +36,15 @@ namespace Stirge.UtilityAI.Statuses
 
         public override bool ShouldThisClear(CombatEntity target)
         {
-            return m_countdown <= 0f;
+            return !target.IsStunned;
         }
 
         protected void PlayStunAnimation(CombatEntity target)
         {
             if (target.Motor.animator.HasState(0, m_animationStateHash))
                 target.Motor.animator.Play(m_animationStateHash, 0, 0f);
+            else
+                target.Motor.animator.StopPlayback();
         }
     }
 }
