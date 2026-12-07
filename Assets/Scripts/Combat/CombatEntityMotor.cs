@@ -6,6 +6,8 @@ using UnityEditor;
 
 namespace Stirge.Combat
 {
+    using Hitboxes;
+
     public enum MotorMovementState
     {
         Force,
@@ -23,6 +25,7 @@ namespace Stirge.Combat
         [SerializeField] private Animator m_anim;
         [SerializeField] private Rigidbody m_rb;
         [SerializeField] private Collider m_col;
+        [SerializeField] private Hurtbox[] m_hurtboxes = new Hurtbox[0];
 
         [Header("Movement")]
         [SerializeField] private MotorMovementState m_defaultGroundedMovementState = MotorMovementState.Velocity;
@@ -38,6 +41,7 @@ namespace Stirge.Combat
         [SerializeField, Min(0f)] private float m_fallSpeedMultiplier;
 
         [Header("Sliding")]
+        [SerializeField] private LayerMask m_slideLayerMask = int.MaxValue;
         [SerializeField, Min(0f)] private float m_slopeSlipperyness = 5f;
 
         [Header("Grounded Check")]
@@ -78,12 +82,14 @@ namespace Stirge.Combat
         public Animator animator => m_anim;
         public Rigidbody Rigidbody => m_rb;
         public Collider Collider => m_col;
+        public Hurtbox[] Hurtboxes => m_hurtboxes;
 
         // protected properties
         protected MovementProperties groundedMovementProperties => m_groundedMovementProperties;
         protected MovementProperties aerialMovementProperties => m_aerialMovementProperties;
         protected LayerMask walkableLayers => m_walkableLayers;
-        protected MotorMovementState defaultMovementState => m_defaultGroundedMovementState;
+        protected MotorMovementState defaultGroundedMovementState => m_defaultGroundedMovementState;
+        protected MotorMovementState defaultAerialMovementState => m_defaultAerialMovementState;
         protected float horizontalTopSpeed => CurrentMovementProperties.HorizontalTopSpeed;
         protected float acceleration => CurrentMovementProperties.Acceleration;
         protected float angularSpeed => CurrentMovementProperties.AngularSpeed;
@@ -97,7 +103,7 @@ namespace Stirge.Combat
         public bool IsGrounded => m_isGrounded;
         public bool IsSliding => m_slideNormal != Vector3.zero;
         public float AirTime => m_airTime;
-        public Vector3 FeetPosition => m_rb.position + m_feetOffset;
+        public Vector3 FeetOffset => m_rb.position + m_feetOffset;
 
         // public events
         public event System.Action<CombatEntity> onBecomeGrounded;
@@ -106,6 +112,7 @@ namespace Stirge.Combat
         private void Awake()
         {
             m_feetOffset = new(0f, -m_col.bounds.extents.y, 0f);
+            m_penCheckNeighbours = new Collider[m_penCheckMaxNeighbours];
 
             OnAwake();
         }
@@ -113,13 +120,7 @@ namespace Stirge.Combat
 
         private void Start()
         {
-            m_rb.isKinematic = false;
-            m_rb.useGravity = false;           
-
-            SetMovementState(MotorMovementState.Velocity);
-
-            m_penCheckNeighbours = new Collider[m_penCheckMaxNeighbours];
-
+            SetMovementState(m_defaultAerialMovementState);
             OnStart();
         }
         protected virtual void OnStart() { }
@@ -392,7 +393,7 @@ namespace Stirge.Combat
                     out RaycastHit slideHit,
                     m_rb.rotation,
                     m_groundCheckDistance,
-                    ~0, // this is all layers, can be changed to specific layers later
+                    m_slideLayerMask,
                     QueryTriggerInteraction.Ignore))
                 {
                     m_slideObjectPosition = slideHit.collider.transform.position;
@@ -417,10 +418,10 @@ namespace Stirge.Combat
                 RaycastHit closestHit = m_groundedCheckHits[0];
                 if (hitCount > 1)
                 {
-                    float closestDistance = Vector3.Distance(closestHit.point, FeetPosition);
+                    float closestDistance = Vector3.Distance(closestHit.point, FeetOffset);
                     for (int i = 1; i < hitCount; i++)
                     {
-                        float distance = Vector3.Distance(m_groundedCheckHits[i].point, FeetPosition);
+                        float distance = Vector3.Distance(m_groundedCheckHits[i].point, FeetOffset);
                         if (distance < closestDistance)
                         {
                             closestHit = m_groundedCheckHits[i];
@@ -508,6 +509,10 @@ namespace Stirge.Combat
         protected virtual void OnChangeAerialMovementProperties(MovementProperties newProperties) { }
         #endregion
 
+        #region Knockdown
+        public virtual void StartKnockdown(float duration) { }
+        #endregion
+
         #region Movement State
         public void SetMovementState(MotorMovementState newState)
         {
@@ -578,13 +583,29 @@ namespace Stirge.Combat
         }
         protected virtual void OnActionStartInternal() { }
 
-        public virtual void OnActionEnd() { }
+        public virtual void OnActionEnd()
+        {
+            
+        }
         #endregion
 
 #if UNITY_EDITOR
-        #region Debug
+        private void OnValidate()
+        {
+            if (TryGetComponent(out Rigidbody rb))
+            {
+                if (rb.isKinematic)
+                    rb.isKinematic = false;
+                if (rb.useGravity)
+                    rb.useGravity = false;
+            }
+        }
+
         private void OnDrawGizmosSelected()
         {
+            if (Selection.activeGameObject != gameObject)
+                return;
+
             if (m_rb == null || m_col == null)
                 return;
 
@@ -595,15 +616,16 @@ namespace Stirge.Combat
 
             // grounded check radius
             Handles.color = Color.green;
-            m_feetOffset = new(0f, -m_col.bounds.extents.y, 0f);
-            Handles.DrawWireCube(FeetPosition, new Vector3(m_groundCheckRadius, m_groundCheckRadius / 10f, m_groundCheckRadius));
+            if (m_feetOffset == Vector3.zero)
+                m_feetOffset = new(0f, -m_col.bounds.extents.y, 0f);
+            Handles.DrawWireCube(FeetOffset, new Vector3(m_groundCheckRadius, m_groundCheckRadius / 10f, m_groundCheckRadius));
 
             // ground slope limit visualiser
             Handles.color = Color.magenta;
             //Vector3 p1 = Quaternion.AngleAxis(m_slopeLimit, transform.right) * transform.forward + FeetPosition;
             //Vector3 p2 = Quaternion.AngleAxis(m_slopeLimit, transform.right) * -transform.forward + FeetPosition;
             //Handles.DrawLine(p1, p2);
-            Handles.DrawWireDisc(FeetPosition, Quaternion.AngleAxis(m_slopeLimit, Vector3.right) * Vector3.up, 0.75f);
+            Handles.DrawWireDisc(FeetOffset, Quaternion.AngleAxis(m_slopeLimit, Vector3.right) * Vector3.up, 0.75f);
 
             // penetration check radius
             Handles.color = Color.red;
@@ -611,7 +633,6 @@ namespace Stirge.Combat
             Handles.DrawWireDisc(m_rb.position, Vector3.right, m_penCheckRadius);
             Handles.DrawWireDisc(m_rb.position, Vector3.forward, m_penCheckRadius);
         }
-        #endregion
 #endif
     }
 }
