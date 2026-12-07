@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Stirge.AttackTimeline
+namespace Stirge.Combat.OldStatus
 {
     using Combat;
 

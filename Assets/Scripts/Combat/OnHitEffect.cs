@@ -1,9 +1,7 @@
 using UnityEngine;
 
-namespace Stirge.Combat
+namespace Stirge.Combat.OldStatus
 {
-    using OldStatus;
-
     [System.Serializable]
     public class OnHitEffect
     {

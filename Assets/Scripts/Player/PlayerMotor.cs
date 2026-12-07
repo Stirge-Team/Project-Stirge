@@ -3,6 +3,7 @@ using UnityEngine;
 namespace Stirge.Player
 {
     using Combat;
+    using Stirge.Combat.Hitboxes;
 
     public class PlayerMotor : CombatEntityMotor
     {
@@ -71,11 +72,13 @@ namespace Stirge.Player
 
         protected override void OnEnableInternal()
         {
-            m_player.OnHit += OnHit;
+            foreach (Hurtbox hurtbox in Hurtboxes)
+                hurtbox.OnHit += OnHit;
         }
         protected override void OnDisableInternal()
         {
-            m_player.OnHit -= OnHit;
+            foreach (Hurtbox hurtbox in Hurtboxes)
+                hurtbox.OnHit -= OnHit;
         }
         #endregion
 
@@ -103,7 +106,7 @@ namespace Stirge.Player
         #endregion
 
         #region Combat
-        private void OnHit(CombatEntity attacker, Vector3 hitPosition, Vector3 hitVelocity)
+        private void OnHit(HitData data)
         {
             //m_targetHeading = -hitVelocity.normalized;
 
