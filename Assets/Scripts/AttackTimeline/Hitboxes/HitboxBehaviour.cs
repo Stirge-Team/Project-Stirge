@@ -35,8 +35,11 @@ namespace Stirge.AttackTimeline.HitboxTrack
             if (m_boundHitbox == null)
                 return;
 
+#if UNITY_EDITOR
+            if (Application.isPlaying)
+#endif
             // Enable Hitbox using found Data
-            m_boundHitbox.SetData(m_hitboxData);
+                m_boundHitbox.SetData(m_hitboxData);
             m_initialised = true;
         }
 
