@@ -49,9 +49,12 @@ namespace Stirge.Player
         public Vector2 InputDirection => m_inputDirection;
         public Vector2 SetInputDirection(Vector2 value)
         {
-            m_inputCache[1] = m_inputCache[0]; //move the last entry back
-            m_inputCache[0] = value;
-            m_inputDirection = value;
+            //l = 2; i = 1
+            for(int i = m_inputCache.Length - 1; i > 0; i--)
+            {
+                m_inputCache[i] = m_inputCache[i-1];
+            }
+            m_inputDirection = m_inputCache[0] = value;
 
             if (m_inputDirection.magnitude > 0) SetMovementState(MotorMovementState.Velocity);
             else SetMovementState(MotorMovementState.Kinematic);

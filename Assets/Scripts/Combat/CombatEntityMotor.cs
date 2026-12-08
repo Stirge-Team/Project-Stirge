@@ -75,6 +75,8 @@ namespace Stirge.Combat
         private float m_airTime;
         private bool m_isGrounded = false;
         private readonly RaycastHit[] m_groundedCheckHits = new RaycastHit[10];
+        private bool m_preventRotations;
+        private bool m_preventTranslations;
 
         // reference properties
         public new Transform transform => m_transform;
@@ -96,6 +98,8 @@ namespace Stirge.Combat
         protected float friction => CurrentMovementProperties.Friction;
         protected float verticalTopSpeed => m_verticalTopSpeed;
         protected float maxFallingSpeed => m_maxFallingSpeed;
+        protected bool preventingRotations => m_preventRotations;
+        protected bool preventingTranslations => m_preventTranslations;
 
         // public properties
         public MovementProperties CurrentMovementProperties => m_isGrounded ? m_groundedMovementProperties : m_aerialMovementProperties;
@@ -244,6 +248,16 @@ namespace Stirge.Combat
         {
             return m_rb.rotation;
         }
+
+        public void LockTranslations(bool lockState)
+        {
+            m_preventTranslations = lockState;
+        }
+        public void LockRotations(bool lockState)
+        {
+            m_preventRotations = lockState;
+        }
+
         #endregion
 
         #region Update
