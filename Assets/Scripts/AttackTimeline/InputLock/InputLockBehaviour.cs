@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using Stirge.Combat;
 using UnityEngine.Playables;
 
@@ -30,8 +29,8 @@ namespace Stirge.AttackTimeline.InputLock
             if (!m_boundMotor)
                 return;
 
-            m_boundMotor.LockRotations(m_lockedRotation);
-            m_boundMotor.LockTranslations(m_lockedMovmenet);
+            m_boundMotor.LockRotations(m_lockedRotation, (float)playable.GetDuration());
+            m_boundMotor.LockTranslations(m_lockedMovmenet, (float)playable.GetDuration());
         }
     }
 }

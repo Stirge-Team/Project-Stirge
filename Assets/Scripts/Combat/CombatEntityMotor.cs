@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -249,14 +250,28 @@ namespace Stirge.Combat
             return m_rb.rotation;
         }
 
-        public void LockTranslations(bool lockState)
+        public void LockTranslations(bool lockState, float time = 0)
         {
             m_preventTranslations = lockState;
+	    if(time > 0)
+		StartCoroutine(UnlockTranslations(time));
         }
-        public void LockRotations(bool lockState)
+	private IEnumerator UnlockTranslations(float time)
+	{
+	    yield return new WaitForSeconds(time);
+	    m_preventTranslations = false;
+	}
+        public void LockRotations(bool lockState, float time = 0)
         {
             m_preventRotations = lockState;
+	    if(time > 0)
+		    StartCoroutine(UnlockRotations(time));
         }
+	private IEnumerator UnlockRotations(float time)
+	{
+	    yield return new WaitForSeconds(time);
+	    m_preventRotations = false;
+	}
 
         #endregion
 

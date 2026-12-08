@@ -144,17 +144,19 @@ namespace Stirge.Player
             }
 
             //If we're moving slower then our top speed or turing around...
-            if (!preventingTranslations && (HorizontalSpeed < CurrentMovementProperties.HorizontalTopSpeed ||
-               Vector3.Angle(HorizontalDirection, attemptedMoveDirection) > 90.0f))
-            {
-                //check alignment
-                float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0);
-                m_currentVelocity = InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment * Time.fixedDeltaTime;
+            if (!preventingTranslations)
+	    {
+		if (HorizontalSpeed < CurrentMovementProperties.HorizontalTopSpeed ||
+                Vector3.Angle(HorizontalDirection, attemptedMoveDirection) > 90.0f)
+            	{
+                    //check alignment
+                    float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0);
+                    m_currentVelocity = InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment * Time.fixedDeltaTime;
 
-                if (HasRecivedSuddenInput) AddVelocity(InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * m_targetHeading * m_directionalBurstStrength);
-            }
-            else if (!IsGettingMovementInput && IsGrounded) SetMovementState(MotorMovementState.Kinematic);
-
+                    //if (HasRecivedSuddenInput) AddVelocity(InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * m_targetHeading * m_directionalBurstStrength);
+        	}
+            	else if (!IsGettingMovementInput && IsGrounded) SetMovementState(MotorMovementState.Kinematic);
+	    }
             //apply friction
             //m_currentVelocity = HorizontalDirection * -CurrentMovementProperties.Friction * Mathf.Clamp01(HorizontalSpeed);
         }
