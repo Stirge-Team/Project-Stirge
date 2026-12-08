@@ -395,8 +395,8 @@ MonoBehaviour:
   m_Markers:
     m_Objects:
     - {fileID: 614951647235830507}
-  m_comboInput: 0
-  m_serializedComboAction: {fileID: 0}
+  m_comboInput: 8
+  m_serializedComboAction: {fileID: 11400000, guid: abb64561d0fe87847b6be993c781c790, type: 2}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -500,6 +500,7 @@ MonoBehaviour:
   m_Name: HitboxClip
   m_EditorClassIdentifier: Assembly-CSharp::Stirge.AttackTimeline.HitboxTrack.HitboxClip
   m_template:
+    m_overrideData: 1
     m_hitboxData:
       m_collisionMask:
         serializedVersion: 2
