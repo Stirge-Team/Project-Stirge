@@ -16888,7 +16888,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stirge.Management.SceneLoader
   m_scenes:
-  - m_sceneName: TheTestScene
+  - m_sceneName: NewPlayerScene
     m_loadMode: 1
 --- !u!4 &1883239778
 Transform:
