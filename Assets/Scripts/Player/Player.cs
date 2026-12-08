@@ -41,10 +41,7 @@ namespace Stirge.Player
 
         protected override void FixedUpdateThis()
         {
-            if (!IsPerformingAction)
-            {
-                PlayerMotor.ApplyDirectionalInput(m_camera.transform);
-            }
+		PlayerMotor.ApplyDirectionalInput(m_camera.transform);
         }
         #endregion
 

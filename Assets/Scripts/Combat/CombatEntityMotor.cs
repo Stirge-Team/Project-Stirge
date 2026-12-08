@@ -352,7 +352,7 @@ namespace Stirge.Combat
 
             m_targetHeading.y = 0;
 
-            if (transform.forward != m_targetHeading)
+            if (transform.forward != m_targetHeading && !m_preventRotations)
             {
                 Vector3 newHeading = Vector3.RotateTowards(transform.forward, m_targetHeading, angularSpeed * Time.fixedDeltaTime, 0f);
                 Quaternion newRotation = Quaternion.LookRotation(newHeading);

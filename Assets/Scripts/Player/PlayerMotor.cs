@@ -132,25 +132,31 @@ namespace Stirge.Player
 
         public void ApplyDirectionalInput(Transform cam)
         {
+            //figure out the input direction based on the given camera transform.
             Vector3 attemptedMoveDirection = (new Vector3(cam.forward.x, 0, cam.forward.z) * InputDirection.y +
                                               new Vector3(cam.right.x, 0, cam.right.z) * InputDirection.x).normalized;
-            //TODO player rotation and lock on stuff here
-            if (attemptedMoveDirection.sqrMagnitude > 0)
+            //Todo: Lock on here
+
+            //Remember the last input given
+            if (attemptedMoveDirection.sqrMagnitude > 0 && !preventingRotations)
             {
                 m_targetHeading = attemptedMoveDirection;
             }
 
-            if (HorizontalSpeed < CurrentMovementProperties.HorizontalTopSpeed ||
-               Vector3.Angle(HorizontalDirection, attemptedMoveDirection) > 90.0f)
+            //If we're moving slower then our top speed or turing around...
+            if (!preventingTranslations && (HorizontalSpeed < CurrentMovementProperties.HorizontalTopSpeed ||
+               Vector3.Angle(HorizontalDirection, attemptedMoveDirection) > 90.0f))
             {
+                //check alignment
                 float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0);
-                m_currentVelocity = InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * InputDirection.magnitude * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment;
+                m_currentVelocity = InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment * Time.fixedDeltaTime;
 
                 if (HasRecivedSuddenInput) AddVelocity(InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * m_targetHeading * m_directionalBurstStrength);
             }
             else if (!IsGettingMovementInput && IsGrounded) SetMovementState(MotorMovementState.Kinematic);
 
-            m_currentVelocity = HorizontalDirection * -CurrentMovementProperties.Friction * Mathf.Clamp01(HorizontalSpeed) * Time.fixedDeltaTime;
+            //apply friction
+            //m_currentVelocity = HorizontalDirection * -CurrentMovementProperties.Friction * Mathf.Clamp01(HorizontalSpeed);
         }
         #endregion
 
