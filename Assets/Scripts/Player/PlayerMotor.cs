@@ -17,10 +17,10 @@ namespace Stirge.Player
         private float m_coyoteCountdown;
         [SerializeField, Tooltip("How strong the player's input should register.")]
         private AnimationCurve m_inputStrengthScalar;
-        [SerializeField, Tooltip("How much should the change in input is needed to trigger a burst/dash")]
-        private float m_inputBurstThreashhold = 0.5f;
-        [SerializeField]
-        public float m_directionalBurstStrength = 2.0f;
+        //[SerializeField, Tooltip("How much should the change in input is needed to trigger a burst/dash")]
+        //private float m_inputBurstThreashhold = 0.5f;
+        //[SerializeField]
+        //public float m_directionalBurstStrength = 2.0f;
 
         [Header("Player Animation Properties")]
         [SerializeField] private string m_speedPropertyName;
