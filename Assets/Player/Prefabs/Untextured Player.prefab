@@ -161,7 +161,7 @@ GameObject:
   - component: {fileID: 3700572954082875999}
   - component: {fileID: 4613125246962815439}
   - component: {fileID: 9200529738591162646}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Test Hitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,6 +287,8 @@ MonoBehaviour:
     m_attackAction: {fileID: 11400000, guid: e662c9fb846bd1545b5bdbe17c13c872, type: 2}
   - m_attackInput: 2
     m_attackAction: {fileID: 11400000, guid: b05554937488149448fe8bb70afabf8c, type: 2}
+  - m_attackInput: 16
+    m_attackAction: {fileID: 11400000, guid: d466cb46d1db5ef45a20c16cc5fb2d81, type: 2}
 --- !u!1 &3526042744681433222
 GameObject:
   m_ObjectHideFlags: 0
@@ -299,7 +301,7 @@ GameObject:
   - component: {fileID: 8052647261454181827}
   - component: {fileID: 2895309274597628459}
   - component: {fileID: 1360137318975722381}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BladeCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -865,6 +867,38 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 760cb475-eb4d-448b-9eb6-38f6ab52ae83
     m_ActionName: 'Player/Exit[/Keyboard/ctrl,/Keyboard/q]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 351646950934871454}
+        m_TargetAssemblyTypeName: Stirge.Input.PlayerInputProcessing, Assembly-CSharp
+        m_MethodName: GetLInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 826b5b9e-06a9-41f7-ad11-8456dfded211
+    m_ActionName: 'Player/L[/Keyboard/l]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 351646950934871454}
+        m_TargetAssemblyTypeName: Stirge.Input.PlayerInputProcessing, Assembly-CSharp
+        m_MethodName: GetRInput
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: ec949ade-74b6-45ae-91ff-043bc2372832
+    m_ActionName: 'Player/R[/Keyboard/r]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
