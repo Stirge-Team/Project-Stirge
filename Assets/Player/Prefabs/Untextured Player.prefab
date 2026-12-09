@@ -348,10 +348,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
+  m_Radius: 0.75278205
+  m_Height: 1.9999998
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0.08770491, y: 8.872003e-10, z: -0.0000000050162416}
 --- !u!114 &1360137318975722381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -598,7 +598,7 @@ PlayableDirector:
   m_GameObject: {fileID: 6050839656796171245}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 2873015b04fb93f41bc7448c271719d2, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: 365c6bec81bc01d49b42634b145c0bf5, type: 2}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
