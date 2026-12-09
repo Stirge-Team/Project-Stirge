@@ -510,7 +510,8 @@ namespace Stirge.Combat
         #endregion
 
         #region Knockdown
-        public virtual void StartKnockdown(float duration) { }
+        public virtual void StartKnockdown() { }
+        public virtual void EndKnockdown() { }
         #endregion
 
         #region Movement State

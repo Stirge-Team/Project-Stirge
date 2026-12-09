@@ -38,6 +38,7 @@ namespace Stirge.Combat
 
         // events
         public event System.Action OnBecomeStunned;
+        public event System.Action<CombatEntity> OnEndStunned;
 
         // reference properties
         public CombatEntityMotor Motor => m_motor;
@@ -289,6 +290,7 @@ namespace Stirge.Combat
         public void StopStun()
         {
             m_stunCountdown = 0f;
+            OnEndStunned?.Invoke(this);
             OnStopStun();
         }
         protected virtual void OnStopStun() { }
