@@ -25,7 +25,7 @@ namespace Stirge.Player
         [SerializeField, Tooltip("How far until the soft lock target is cleared.")] private float m_softLockHoldRange = 2;
         protected PlayerMotor PlayerMotor => (PlayerMotor)base.Motor;
         protected Vector2 m_inputDirection;
-        public bool IsGettingMovementInput => m_inputDirection.magnitude > 0f;
+        public bool IsGettingMovementInput => m_inputDirection.sqrMagnitude > 0f;
 
         #region UnityEvents
         protected override void AwakeThis()
@@ -54,6 +54,7 @@ namespace Stirge.Player
                     PlayerMotor.SetRotation(Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(attemptedMoveDirection), PlayerMotor.CurrentMovementProperties.AngularSpeed * Time.fixedDeltaTime));
                 }
 
+                // add force if not at top speed or new direction is more than 90 deg away?
                 if (PlayerMotor.HorizontalSpeed < PlayerMotor.CurrentMovementProperties.HorizontalTopSpeed ||
                    Vector3.Angle(PlayerMotor.HorizontalDirection, attemptedMoveDirection) > 90.0f)
                 {
@@ -61,7 +62,11 @@ namespace Stirge.Player
                 }
                 else if(!IsGettingMovementInput && PlayerMotor.IsGrounded) PlayerMotor.SetMovementState(MotorMovementState.Kinematic);
                 
-                PlayerMotor.AddForceClamped(PlayerMotor.HorizontalDirection * -PlayerMotor.CurrentMovementProperties.Friction * Mathf.Clamp01(PlayerMotor.HorizontalSpeed) * Time.fixedDeltaTime);
+                if (IsGettingMovementInput)
+                    PlayerMotor.AddForceClamped(PlayerMotor.HorizontalDirection * -PlayerMotor.CurrentMovementProperties.Friction * Mathf.Clamp01(PlayerMotor.HorizontalSpeed) * Time.fixedDeltaTime);
+                else
+                    PlayerMotor.AddForceClamped(PlayerMotor.HorizontalDirection * -PlayerMotor.CurrentMovementProperties.Friction * Mathf.Clamp01(PlayerMotor.HorizontalSpeed) * 5f * Time.fixedDeltaTime);
+
             }
         }
         #endregion

@@ -32,12 +32,15 @@ namespace Stirge.Player
         private float m_speedSmoothVelocity;
 
         // public properties
-        public Vector3 HorizontalVelocity =>
-            new Vector3(
-                Mathf.Floor(Rigidbody.linearVelocity.x * 100) / 100,
-                0,
-                Mathf.Floor(Rigidbody.linearVelocity.z * 100) / 100
-            ); //{get; private set;}
+        public Vector3 HorizontalVelocity
+        {
+            get
+            {
+                Vector3 value = Rigidbody.linearVelocity;
+                value.y = 0;
+                return value;
+            }
+        }
         public float HorizontalSpeed => HorizontalVelocity.sqrMagnitude;
         public Vector3 HorizontalDirection => HorizontalVelocity.normalized;
         public AnimationCurve InputStrengthScalar => m_inputStrengthScalar;
@@ -65,7 +68,10 @@ namespace Stirge.Player
             }
             else
             {
-                float newValue = Mathf.SmoothDamp(animator.GetFloat(m_speedPropertyHash), HorizontalSpeed / groundedMovementProperties.HorizontalTopSpeed, ref m_speedSmoothVelocity, 0.1f); 
+                float newValue = Mathf.SmoothDamp(animator.GetFloat(m_speedPropertyHash), HorizontalSpeed / groundedMovementProperties.HorizontalTopSpeed, ref m_speedSmoothVelocity, 0.1f);
+                // min value is 0
+                if (newValue <= 0.005f)
+                    newValue = 0f;
                 animator.SetFloat(m_speedPropertyHash, newValue);
             }
         }
