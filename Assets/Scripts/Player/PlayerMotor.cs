@@ -19,13 +19,15 @@ namespace Stirge.Player
         private AnimationCurve m_inputStrengthScalar;
 
         [Header("Player Animation Properties")]
-        [SerializeField] private string m_speedPropertyName;
-        [SerializeField] private string m_isGroundedPropertyName;
-        [SerializeField] private string m_hitstunAnimName;
-        [SerializeField] private string m_deathAnimName;
+        [SerializeField] private string m_speedPropertyName = "Speed";
+        [SerializeField] private string m_isGroundedPropertyName = "IsGrounded";
+        [SerializeField] private string m_isPerformingActionPropertyName = "IsPerformingAction";
+        [SerializeField] private string m_hitstunAnimName = "Hitstun";
+        [SerializeField] private string m_deathAnimName = "Death";
 
         private int m_speedPropertyHash;
         private int m_isGroundedPropertyHash;
+        private int m_isPerformingActionPropertyHash;
         private int m_hitstunAnimHash;
         private int m_deathAnimHash;
 
@@ -50,12 +52,14 @@ namespace Stirge.Player
         {
             m_speedPropertyHash = Animator.StringToHash(m_speedPropertyName);
             m_isGroundedPropertyHash = Animator.StringToHash(m_isGroundedPropertyName);
+            m_isPerformingActionPropertyHash = Animator.StringToHash(m_isPerformingActionPropertyName);
             m_hitstunAnimHash = Animator.StringToHash(m_hitstunAnimName);
             m_deathAnimHash = Animator.StringToHash(m_deathAnimName);
         }
         protected override void OnUpdate()
         {
             animator.SetBool(m_isGroundedPropertyHash, IsGrounded);
+            animator.SetBool(m_isPerformingActionPropertyHash, Entity.IsPerformingAction);
             
             if (m_coyoteCountdown > 0)
             {
