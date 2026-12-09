@@ -248,7 +248,9 @@ namespace Stirge.UtilityAI
             SyncNavMeshAgentPosition();
             // no need to Set Destination as this happens in Sync
         }
+        #endregion
 
+        #region Actions
         protected override void OnActionStartInternal()
         {
             // set action bool
