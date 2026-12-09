@@ -344,17 +344,17 @@ MonoBehaviour:
       - serializedVersion: 3
         time: 0
         value: 0
-        inSlope: 0.2
-        outSlope: 0.2
+        inSlope: 1
+        outSlope: 1
         tangentMode: 34
         weightedMode: 0
         inWeight: 0
         outWeight: 0.33333334
       - serializedVersion: 3
-        time: 0.5
-        value: 0.1
-        inSlope: 0.2
-        outSlope: 0.2
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 1
         tangentMode: 34
         weightedMode: 0
         inWeight: 0.33333334
@@ -376,10 +376,11 @@ MonoBehaviour:
   m_Name: HitboxClip
   m_EditorClassIdentifier: Assembly-CSharp::Stirge.AttackTimeline.HitboxTrack.HitboxClip
   m_template:
+    m_overrideData: 1
     m_hitboxData:
       m_collisionMask:
         serializedVersion: 2
-        m_Bits: 0
+        m_Bits: 8
       m_damage: 1
       m_cameraShakePreset: {fileID: 11400000, guid: 5988a491bd0972b458fed2ad53868290, type: 2}
       m_hitstopPreset: {fileID: 11400000, guid: 31330986a8f6a71f0ae2567773fb7b05, type: 2}

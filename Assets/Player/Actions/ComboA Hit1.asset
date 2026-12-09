@@ -20,7 +20,7 @@ MonoBehaviour:
   m_timeline: {fileID: 11400000, guid: 365c6bec81bc01d49b42634b145c0bf5, type: 2}
   m_damage: 1
   m_range: 1
-  m_snapping: 0
+  m_snapping: 1
   m_statuses:
   - {fileID: 11400000, guid: 5999a511116d4364798792e0b2bc87c7, type: 2}
   m_conditions: []

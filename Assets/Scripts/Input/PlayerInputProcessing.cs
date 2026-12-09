@@ -231,6 +231,20 @@ namespace Stirge.Input
                 ProcessBuffer(AttackInput.Y);
             }
         }
+        public void GetLInput(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                ProcessBuffer(AttackInput.L);
+            }
+        }
+        public void GetRInput(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                ProcessBuffer(AttackInput.R);
+            }
+        }
         #endregion
 
         #region State
