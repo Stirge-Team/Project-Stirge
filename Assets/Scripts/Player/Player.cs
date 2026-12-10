@@ -15,7 +15,6 @@ namespace Stirge.Player
     {
         [Header("Player References")]
         [SerializeField] private PlayerInputProcessing m_input;
-        private UnityEngine.Camera m_camera;
 
         [Header("Attack Snapping")]
         [SerializeField, Tooltip("The minimum angle (in degrees) to find a valid snapping target.")]
@@ -32,17 +31,8 @@ namespace Stirge.Player
             {
                 Debug.LogError("Player is missing key components. Please ensure that the movement and input scripts are attached to the player!");
             }
-
-            if (m_camera == null)
-            {
-                m_camera = UnityEngine.Camera.main;
-            }
         }
 
-        protected override void FixedUpdateThis()
-        {
-		PlayerMotor.ApplyDirectionalInput(m_camera.transform);
-        }
         #endregion
 
         #region Inputs
@@ -103,11 +93,6 @@ namespace Stirge.Player
             }
 
             base.PerformAction(action);
-        }
-        public void OnMove(InputAction.CallbackContext context)
-        {
-            // prevent movement input while Player is stunned
-            PlayerMotor.SetInputDirection(IsStunned ? Vector2.zero : context.ReadValue<Vector2>());
         }
 
         protected override void OnActionEndInternal(PlayableDirector director)

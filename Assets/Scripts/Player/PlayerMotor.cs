@@ -4,11 +4,13 @@ namespace Stirge.Player
 {
     using Combat;
     using Stirge.Combat.Hitboxes;
+    using UnityEngine.InputSystem;
 
     public class PlayerMotor : CombatEntityMotor
     {
         [Header("Player References")]
         [SerializeField] private Player m_player;
+	private Transform m_camera;
 
         [Header("Player Movement Properties")]
         [SerializeField, Tooltip("How high (in units) the player should be able to jump.")]
@@ -47,26 +49,13 @@ namespace Stirge.Player
         public Vector3 HorizontalDirection => HorizontalVelocity.normalized;
         private Vector2 m_inputDirection = Vector2.zero;
         public Vector2 InputDirection => m_inputDirection;
-        public Vector2 SetInputDirection(Vector2 value)
-        {
-            //l = 2; i = 1
-            for(int i = m_inputCache.Length - 1; i > 0; i--)
-            {
-                m_inputCache[i] = m_inputCache[i-1];
-            }
-            m_inputDirection = m_inputCache[0] = value;
-
-            if (m_inputDirection.magnitude > 0) SetMovementState(MotorMovementState.Velocity);
-            else SetMovementState(MotorMovementState.Kinematic);
-
-            return m_inputDirection;
-        }
+        
 
         public bool IsGettingMovementInput => InputDirection.magnitude > 0f;
         public AnimationCurve InputStrengthScalar => m_inputStrengthScalar;
-        private Vector2[] m_inputCache = new Vector2[] { Vector2.zero, Vector2.zero };
-        private float m_inputDelta => m_inputCache[1].magnitude - m_inputCache[0].magnitude;//).magnitude;
-        public bool HasRecivedSuddenInput => m_inputDelta > m_inputBurstThreashhold;
+        //private Vector2[] m_inputCache = new Vector2[] { Vector2.zero, Vector2.zero };
+        //private float m_inputDelta => m_inputCache[1].magnitude - m_inputCache[0].magnitude;//).magnitude;
+        //public bool HasRecivedSuddenInput => m_inputDelta > m_inputBurstThreashhold;
 
         #region Unity Events
         protected override void OnAwake()
@@ -75,6 +64,7 @@ namespace Stirge.Player
             m_isGroundedPropertyHash = Animator.StringToHash(m_isGroundedPropertyName);
             m_hitstunAnimHash = Animator.StringToHash(m_hitstunAnimName);
             m_deathAnimHash = Animator.StringToHash(m_deathAnimName);
+	    m_camera = UnityEngine.Camera.main.transform;
         }
         protected override void OnUpdate()
         {
@@ -95,6 +85,10 @@ namespace Stirge.Player
                 animator.SetFloat(m_speedPropertyHash, newValue);
             }
         }
+	protected override void OnFixedUpdate()
+	{
+	    ApplyDirectionalInput(m_camera);
+	}
 
         protected override void OnEnableInternal()
         {
@@ -195,6 +189,27 @@ namespace Stirge.Player
                 return true;
             }
             return false;
+        }
+
+	public Vector2 SetInputDirection(Vector2 value)
+        {
+            //l = 2; i = 1
+            //for(int i = m_inputCache.Length - 1; i > 0; i--)
+            //{
+            //    m_inputCache[i] = m_inputCache[i-1];
+            //}
+            m_inputDirection = value; //m_inputCache[0];
+
+            if (m_inputDirection.magnitude > 0) SetMovementState(MotorMovementState.Velocity);
+            else SetMovementState(MotorMovementState.Kinematic);
+
+            return m_inputDirection;
+        }
+
+	public void OnMove(InputAction.CallbackContext context)
+        {
+            // prevent movement input while Player is stunned
+            SetInputDirection(m_player.IsStunned ? Vector2.zero : context.ReadValue<Vector2>());
         }
         #endregion
     }
