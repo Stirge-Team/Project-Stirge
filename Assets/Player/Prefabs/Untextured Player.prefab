@@ -2390,7 +2390,7 @@ MonoBehaviour:
   m_fallSpeedMultiplier: 1
   m_slideLayerMask:
     serializedVersion: 2
-    m_Bits: 329
+    m_Bits: 321
   m_slopeSlipperyness: 5
   m_walkableLayers:
     serializedVersion: 2

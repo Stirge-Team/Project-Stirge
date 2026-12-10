@@ -647,7 +647,7 @@ MonoBehaviour:
   m_fallSpeedMultiplier: 0
   m_slideLayerMask:
     serializedVersion: 2
-    m_Bits: 449
+    m_Bits: 321
   m_slopeSlipperyness: 3
   m_walkableLayers:
     serializedVersion: 2
@@ -662,7 +662,9 @@ MonoBehaviour:
     m_Bits: 321
   m_nav: {fileID: 616382525492106720}
   m_deathAnimationStateName: Death
+  m_knockdownAnimationStateName: Knockdown
   m_isGroundedPropertyName: IsGrounded
+  m_getUpPropertyName: GetUp
   m_speedPropertyName: Speed
   m_isPerformingActionPropertyName: IsPerformingAction
 --- !u!95 &8260787191455650821
