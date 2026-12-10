@@ -4,11 +4,13 @@ namespace Stirge.Player
 {
     using Combat;
     using Stirge.Combat.Hitboxes;
+    using UnityEngine.InputSystem;
 
     public class PlayerMotor : CombatEntityMotor
     {
         [Header("Player References")]
         [SerializeField] private Player m_player;
+	private Transform m_camera;
 
         [Header("Player Movement Properties")]
         [SerializeField, Tooltip("How high (in units) the player should be able to jump.")]
@@ -17,12 +19,17 @@ namespace Stirge.Player
         private float m_coyoteCountdown;
         [SerializeField, Tooltip("How strong the player's input should register.")]
         private AnimationCurve m_inputStrengthScalar;
+        //[SerializeField, Tooltip("How much should the change in input is needed to trigger a burst/dash")]
+        //private float m_inputBurstThreashhold = 0.5f;
+        //[SerializeField]
+        //public float m_directionalBurstStrength = 2.0f;
 
         [Header("Player Animation Properties")]
         [SerializeField] private string m_speedPropertyName;
         [SerializeField] private string m_isGroundedPropertyName;
         [SerializeField] private string m_hitstunAnimName;
         [SerializeField] private string m_deathAnimName;
+
 
         private int m_speedPropertyHash;
         private int m_isGroundedPropertyHash;
@@ -40,7 +47,15 @@ namespace Stirge.Player
             ); //{get; private set;}
         public float HorizontalSpeed => HorizontalVelocity.sqrMagnitude;
         public Vector3 HorizontalDirection => HorizontalVelocity.normalized;
+        private Vector2 m_inputDirection = Vector2.zero;
+        public Vector2 InputDirection => m_inputDirection;
+        
+
+        public bool IsGettingMovementInput => InputDirection.magnitude > 0f;
         public AnimationCurve InputStrengthScalar => m_inputStrengthScalar;
+        //private Vector2[] m_inputCache = new Vector2[] { Vector2.zero, Vector2.zero };
+        //private float m_inputDelta => m_inputCache[1].magnitude - m_inputCache[0].magnitude;//).magnitude;
+        //public bool HasRecivedSuddenInput => m_inputDelta > m_inputBurstThreashhold;
 
         #region Unity Events
         protected override void OnAwake()
@@ -49,11 +64,12 @@ namespace Stirge.Player
             m_isGroundedPropertyHash = Animator.StringToHash(m_isGroundedPropertyName);
             m_hitstunAnimHash = Animator.StringToHash(m_hitstunAnimName);
             m_deathAnimHash = Animator.StringToHash(m_deathAnimName);
+	    m_camera = UnityEngine.Camera.main.transform;
         }
         protected override void OnUpdate()
         {
             animator.SetBool(m_isGroundedPropertyHash, IsGrounded);
-            
+
             if (m_coyoteCountdown > 0)
             {
                 m_coyoteCountdown -= Time.deltaTime;
@@ -65,10 +81,14 @@ namespace Stirge.Player
             }
             else
             {
-                float newValue = Mathf.SmoothDamp(animator.GetFloat(m_speedPropertyHash), HorizontalSpeed / groundedMovementProperties.HorizontalTopSpeed, ref m_speedSmoothVelocity, 0.1f); 
+                float newValue = Mathf.SmoothDamp(animator.GetFloat(m_speedPropertyHash), HorizontalSpeed / groundedMovementProperties.HorizontalTopSpeed, ref m_speedSmoothVelocity, 0.1f);
                 animator.SetFloat(m_speedPropertyHash, newValue);
             }
         }
+	protected override void OnFixedUpdate()
+	{
+	    ApplyDirectionalInput(m_camera);
+	}
 
         protected override void OnEnableInternal()
         {
@@ -102,6 +122,37 @@ namespace Stirge.Player
         {
             SetMovementState(MotorMovementState.Force);
             Rigidbody.AddForce(force, ForceMode.Impulse);
+        }
+
+        public void ApplyDirectionalInput(Transform cam)
+        {
+            //figure out the input direction based on the given camera transform.
+            Vector3 attemptedMoveDirection = (new Vector3(cam.forward.x, 0, cam.forward.z) * InputDirection.y +
+                                              new Vector3(cam.right.x, 0, cam.right.z) * InputDirection.x).normalized;
+            //Todo: Lock on here
+
+            //Remember the last input given
+            if (attemptedMoveDirection.sqrMagnitude > 0 && !preventingRotations)
+            {
+                m_targetHeading = attemptedMoveDirection;
+            }
+
+            //If we're moving slower then our top speed or turing around...
+            if (!preventingTranslations)
+	    {
+		if (HorizontalSpeed < CurrentMovementProperties.HorizontalTopSpeed ||
+                Vector3.Angle(HorizontalDirection, attemptedMoveDirection) > 90.0f)
+            	{
+                    //check alignment
+                    float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0);
+                    m_currentVelocity = InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment * Time.fixedDeltaTime;
+
+                    //if (HasRecivedSuddenInput) AddVelocity(InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * m_targetHeading * m_directionalBurstStrength);
+        	}
+            	else if (!IsGettingMovementInput && IsGrounded) SetMovementState(MotorMovementState.Kinematic);
+	    }
+            //apply friction
+            //m_currentVelocity = HorizontalDirection * -CurrentMovementProperties.Friction * Mathf.Clamp01(HorizontalSpeed);
         }
         #endregion
 
@@ -138,6 +189,27 @@ namespace Stirge.Player
                 return true;
             }
             return false;
+        }
+
+	public Vector2 SetInputDirection(Vector2 value)
+        {
+            //l = 2; i = 1
+            //for(int i = m_inputCache.Length - 1; i > 0; i--)
+            //{
+            //    m_inputCache[i] = m_inputCache[i-1];
+            //}
+            m_inputDirection = value; //m_inputCache[0];
+
+            if (m_inputDirection.magnitude > 0) SetMovementState(MotorMovementState.Velocity);
+            else SetMovementState(MotorMovementState.Kinematic);
+
+            return m_inputDirection;
+        }
+
+	public void OnMove(InputAction.CallbackContext context)
+        {
+            // prevent movement input while Player is stunned
+            SetInputDirection(m_player.IsStunned ? Vector2.zero : context.ReadValue<Vector2>());
         }
         #endregion
     }

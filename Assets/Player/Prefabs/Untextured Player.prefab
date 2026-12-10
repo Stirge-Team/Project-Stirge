@@ -737,8 +737,8 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5169013462846126806}
-        m_TargetAssemblyTypeName: Stirge.Player.Player, Assembly-CSharp
+      - m_Target: {fileID: 8435260188512069401}
+        m_TargetAssemblyTypeName: Stirge.Player.PlayerMotor, Assembly-CSharp
         m_MethodName: OnMove
         m_Mode: 0
         m_Arguments:
