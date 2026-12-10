@@ -200,7 +200,7 @@ namespace Stirge.Combat
         {
             m_rb.MovePosition(newPosition);
 
-            int count = Physics.OverlapSphereNonAlloc(newPosition, 2.5f, m_penCheckNeighbours, m_penCheckMask);
+            int count = Physics.OverlapSphereNonAlloc(newPosition, 2.5f, m_penCheckNeighbours, m_penCheckMask, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
             {
                 Collider other = m_penCheckNeighbours[i];
@@ -539,7 +539,8 @@ namespace Stirge.Combat
         #endregion
 
         #region Knockdown
-        public virtual void StartKnockdown(float duration) { }
+        public virtual void StartKnockdown() { }
+        public virtual void EndKnockdown() { }
         #endregion
 
         #region Movement State

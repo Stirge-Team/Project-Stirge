@@ -14,13 +14,17 @@ namespace Stirge.UtilityAI
 
         [Header("Enemy Animation Properties")]
         [SerializeField] private string m_deathAnimationStateName = "Death";
+        [SerializeField] private string m_knockdownAnimationStateName = "Knockdown";
         [Space]
         [SerializeField] private string m_isGroundedPropertyName = "IsGrounded";
+        [SerializeField] private string m_getUpPropertyName = "GetUp";
         [SerializeField] private string m_speedPropertyName = "Speed";
         [SerializeField] private string m_isPerformingActionPropertyName = "IsPerformingAction";
 
         // animation properties
         private int m_deathAnimationStateHash;
+        private int m_kockdownAnimationStateHash;
+        private int m_getUpPropertyHash;
         private int m_isGroundedPropertyHash;
         private int m_speedPropertyHash;
         private int m_isPerformingActionPropertyHash;
@@ -38,7 +42,9 @@ namespace Stirge.UtilityAI
             m_enemy = (UtilityEnemy)Entity;
 
             m_deathAnimationStateHash = Animator.StringToHash(m_deathAnimationStateName);
+            m_kockdownAnimationStateHash = Animator.StringToHash(m_knockdownAnimationStateName);
             m_isGroundedPropertyHash = Animator.StringToHash(m_isGroundedPropertyName);
+            m_getUpPropertyHash = Animator.StringToHash(m_getUpPropertyName);
             m_speedPropertyHash = Animator.StringToHash(m_speedPropertyName);
             m_isPerformingActionPropertyHash = Animator.StringToHash(m_isPerformingActionPropertyName);
         }
@@ -207,21 +213,19 @@ namespace Stirge.UtilityAI
         #endregion
 
         #region Knockdown
-        public override void StartKnockdown(float duration)
+        public override void StartKnockdown()
         {
-            //animator.Play(m_knockdownStateHash, 0, 0f);
+            //play the knockdown animation
+            animator.Play(m_kockdownAnimationStateHash, 0, 0f);
 
-            StartCoroutine(KnockdownCountdown());
+            //reset trigger if it is already active
+            animator.ResetTrigger(m_getUpPropertyHash);
+        }
 
-            // animator.ResetTrigger(m_getUpTriggerHash);
-
-            // NOTE: This can be optimised by tracking the Coroutine and stopping it if the Knockdown state is ended early or whatever
-            IEnumerator KnockdownCountdown()
-            {
-                yield return new WaitForSeconds(duration);
-                // play Get Up animation from Knockdown using this Trigger, which auto-transitions back to Locomation state
-                //animator.SetTrigger(m_getUpTriggerHash);
-            }
+        public override void EndKnockdown()
+        {
+            //play pick up animation
+            animator.SetTrigger(m_getUpPropertyHash);
         }
         #endregion
 
