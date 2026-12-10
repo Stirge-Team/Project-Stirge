@@ -257,13 +257,13 @@ GameObject:
   - component: {fileID: 1397529704302807312}
   - component: {fileID: 4588078049164037000}
   - component: {fileID: 7620143308642088406}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Sword Hitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1397529704302807312
 Transform:
   m_ObjectHideFlags: 0
@@ -295,12 +295,20 @@ MonoBehaviour:
   m_data:
     m_collisionMask:
       serializedVersion: 2
-      m_Bits: 0
-    m_damage: 0
+      m_Bits: 1024
+    m_damage: 1
     m_cameraShakePreset: {fileID: 0}
     m_hitstopPreset: {fileID: 0}
     m_hitSound: {fileID: 0}
-    m_statusInflictData: []
+    m_statusInflictData:
+    - m_statusActionIndex: 1
+      m_inflictOnlyOnce: 1
+      m_stacks: 0
+      m_duration: 0.3
+    - m_statusActionIndex: 0
+      m_inflictOnlyOnce: 1
+      m_stacks: 0
+      m_duration: 0
 --- !u!136 &7620143308642088406
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -336,7 +344,7 @@ GameObject:
   - component: {fileID: 401874566236970549}
   - component: {fileID: 163157410495000223}
   - component: {fileID: 9222071590009403580}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -637,6 +645,9 @@ MonoBehaviour:
   m_verticalTopSpeed: 10
   m_maxFallingSpeed: 5
   m_fallSpeedMultiplier: 0
+  m_slideLayerMask:
+    serializedVersion: 2
+    m_Bits: 449
   m_slopeSlipperyness: 3
   m_walkableLayers:
     serializedVersion: 2
@@ -648,7 +659,7 @@ MonoBehaviour:
   m_penCheckRadius: 3
   m_penCheckMask:
     serializedVersion: 2
-    m_Bits: 65
+    m_Bits: 321
   m_nav: {fileID: 616382525492106720}
   m_deathAnimationStateName: Death
   m_isGroundedPropertyName: IsGrounded

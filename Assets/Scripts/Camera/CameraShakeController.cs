@@ -8,6 +8,7 @@ namespace Stirge.Camera
     {
         [SerializeField]
         private CinemachineBasicMultiChannelPerlin[] m_shakables;
+        [SerializeField] private bool m_debug;
         private Coroutine[] m_shakeCorountine = new Coroutine[0];
 
         private static CameraShakeController m_instance;
@@ -40,7 +41,8 @@ namespace Stirge.Camera
         }
         private IEnumerator ScreenshakeCoroutine(CinemachineBasicMultiChannelPerlin shaker, CameraShakePreset preset)
         {
-            Debug.Log($"Beginning screen shake on {shaker.name} with an amplitude of {preset.AmplitudeGain} and frequency of {preset.FrequencyGain} and a time of {preset.Duration} second(s).");
+            if (m_debug)
+                Debug.Log($"Beginning screen shake on {shaker.name} with an amplitude of {preset.AmplitudeGain} and frequency of {preset.FrequencyGain} and a time of {preset.Duration} second(s).");
             shaker.AmplitudeGain = preset.AmplitudeGain * PlayerPrefs.GetFloat("shakeIntensity", 1); //set
             shaker.FrequencyGain = preset.FrequencyGain * PlayerPrefs.GetFloat("shakeIntensity", 1);
 
@@ -54,7 +56,8 @@ namespace Stirge.Camera
                 yield return null;
             }
 
-            Debug.Log("Shaking has run out! Setting both gains to 0.");
+            if (m_debug)
+                Debug.Log("Shaking has run out! Setting both gains to 0.");
             shaker.AmplitudeGain = shaker.FrequencyGain = 0; //reset
         }
         public void StopScreenshake(int targetCamera = -1)

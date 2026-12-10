@@ -1,53 +1,88 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ParticleInstancer : MonoBehaviour
 {
     [Serializable]
-    public struct ParticleRef
+    private class ParticleRef
     {
-        public string Name => m_name;
         [SerializeField, Tooltip("The name of this particle effect (for referencing)")]
         private string m_name;
+        [SerializeField, HideInInspector] private int m_nameHash;
         [SerializeField, Tooltip("The particle effect you want to play.")]
         private ParticleSystem m_particleEffect;
         [SerializeField, Tooltip("Where the above particle should normal be spawned in.")]
         private Transform m_defaultLocation;
+
+        public string Name => m_name;
+        public int NameHash => m_nameHash;
+        public bool IsNull => m_particleEffect == null;
+
         public void PlayParticle(Transform location = null)
         {
             ParticleSystem newInst = Instantiate(m_particleEffect);
             newInst.transform.SetParent(location != null ? location : m_defaultLocation, false);
             newInst.Play();
         }
+
+        public void CalculateNameHash()
+        {
+            m_nameHash = m_name.GetHashCode();
+        }
     }
+
     [SerializeField]
     private ParticleRef[] m_particles;
 
+    private void Start()
+    {
+        foreach (ParticleRef particle in m_particles)
+        {
+            particle.CalculateNameHash();
+        }
+    }
+
     public void PlayParticle(string effectName, Transform location = null)
     {
-        int index = -1;
-        try
+        if (m_particles.Length == 0)
+            return;
+
+        ParticleRef[] foundParticles;
+        if (int.TryParse(effectName, out int index))
         {
-            index = Convert.ToInt32(effectName);
             if (index >= m_particles.Length)
-                throw new IndexOutOfRangeException("The given index is outside of the particle instancer array!");
+            {
+                Debug.LogError($"Index Out Of Range Exception: The given index '{index}' is outside the bounds of the particle instancer array!", this);
+                return;
+            }
+
+            foundParticles = new ParticleRef[1] { m_particles[index] };
         }
-        catch (Exception e)
+        else
         {
-            Debug.Log("Given string is NOT a valid int. Continuing as normal...\n" + e);
+            int nameHash = effectName.GetHashCode();
+            int count = m_particles.Length;
+            List<ParticleRef> matching = new(count);
+            for (int i = 0; i < count; i++)
+            {
+                if (m_particles[i].NameHash == nameHash)
+                {
+                    matching.Add(m_particles[i]);
+                    break;
+                }
+            }
+            foundParticles = matching.ToArray();
         }
 
-        bool particleFound = false;
-        for (int i = index >= 0 ? index : 0; i < m_particles.Length; i++)
+        if (foundParticles.Length == 0)
         {
-            if (m_particles[i].Name == effectName || index == i)
-            {
-                m_particles[i].PlayParticle(location);
-                particleFound = true;
-                //return; removed this so its easier to player a group of particles.
-            }
+            Debug.LogError($"No particles found with name or index '{effectName}', hash '{effectName.GetHashCode()}'. Please make sure you're referencing the correct particle instancer and that your name or index is valid.", this);
+            return;
         }
-        if(!particleFound) Debug.LogError($"No particle found with name {effectName}. Please make sure you're calling the correct paricle instancer and that your strings are matching.");
+
+        foreach (ParticleRef particle in foundParticles)
+            particle.PlayParticle(location);
     }
 
     //this function is here to faciliate unityevents being very very limited in the parameters they pass which is stupid and dumb, let me pass 30000 params if that is what i please.
