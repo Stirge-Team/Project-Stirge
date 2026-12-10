@@ -300,6 +300,8 @@ namespace Stirge.Combat
         #region Actions
         public virtual void PerformAction(Action action)
         {
+            // redundant as this occurs in m_motor.OnActionStart() due to the Movement State changing to Actionm,
+            // but unsure if changing when this occurs to after the current action and action bool are set will cause issues
             TryStopPerformingAction();
             m_currentAction = action;
             m_isPerformingAction = true;

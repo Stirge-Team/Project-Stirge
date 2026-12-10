@@ -18,5 +18,13 @@ namespace Stirge.Combat.Hitboxes
         public bool InflictOnlyOnce => m_inflictOnlyOnce;
         public int Stacks => m_stacks;
         public float Duration => m_duration;
+
+        public StatusInflictData()
+        {
+            m_statusActionIndex = 0;
+            m_inflictOnlyOnce = true;
+            m_stacks = 1;
+            m_duration = 1;
+        }
     }
 }

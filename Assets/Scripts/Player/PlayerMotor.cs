@@ -19,25 +19,30 @@ namespace Stirge.Player
         private AnimationCurve m_inputStrengthScalar;
 
         [Header("Player Animation Properties")]
-        [SerializeField] private string m_speedPropertyName;
-        [SerializeField] private string m_isGroundedPropertyName;
-        [SerializeField] private string m_hitstunAnimName;
-        [SerializeField] private string m_deathAnimName;
+        [SerializeField] private string m_speedPropertyName = "Speed";
+        [SerializeField] private string m_isGroundedPropertyName = "IsGrounded";
+        [SerializeField] private string m_isPerformingActionPropertyName = "IsPerformingAction";
+        [SerializeField] private string m_hitstunAnimName = "Hitstun";
+        [SerializeField] private string m_deathAnimName = "Death";
 
         private int m_speedPropertyHash;
         private int m_isGroundedPropertyHash;
+        private int m_isPerformingActionPropertyHash;
         private int m_hitstunAnimHash;
         private int m_deathAnimHash;
 
         private float m_speedSmoothVelocity;
 
         // public properties
-        public Vector3 HorizontalVelocity =>
-            new Vector3(
-                Mathf.Floor(Rigidbody.linearVelocity.x * 100) / 100,
-                0,
-                Mathf.Floor(Rigidbody.linearVelocity.z * 100) / 100
-            ); //{get; private set;}
+        public Vector3 HorizontalVelocity
+        {
+            get
+            {
+                Vector3 value = Rigidbody.linearVelocity;
+                value.y = 0;
+                return value;
+            }
+        }
         public float HorizontalSpeed => HorizontalVelocity.sqrMagnitude;
         public Vector3 HorizontalDirection => HorizontalVelocity.normalized;
         public AnimationCurve InputStrengthScalar => m_inputStrengthScalar;
@@ -47,12 +52,14 @@ namespace Stirge.Player
         {
             m_speedPropertyHash = Animator.StringToHash(m_speedPropertyName);
             m_isGroundedPropertyHash = Animator.StringToHash(m_isGroundedPropertyName);
+            m_isPerformingActionPropertyHash = Animator.StringToHash(m_isPerformingActionPropertyName);
             m_hitstunAnimHash = Animator.StringToHash(m_hitstunAnimName);
             m_deathAnimHash = Animator.StringToHash(m_deathAnimName);
         }
         protected override void OnUpdate()
         {
             animator.SetBool(m_isGroundedPropertyHash, IsGrounded);
+            animator.SetBool(m_isPerformingActionPropertyHash, Entity.IsPerformingAction);
             
             if (m_coyoteCountdown > 0)
             {
@@ -65,7 +72,10 @@ namespace Stirge.Player
             }
             else
             {
-                float newValue = Mathf.SmoothDamp(animator.GetFloat(m_speedPropertyHash), HorizontalSpeed / groundedMovementProperties.HorizontalTopSpeed, ref m_speedSmoothVelocity, 0.1f); 
+                float newValue = Mathf.SmoothDamp(animator.GetFloat(m_speedPropertyHash), HorizontalSpeed / groundedMovementProperties.HorizontalTopSpeed, ref m_speedSmoothVelocity, 0.1f);
+                // min value is 0
+                if (newValue <= 0.005f)
+                    newValue = 0f;
                 animator.SetFloat(m_speedPropertyHash, newValue);
             }
         }

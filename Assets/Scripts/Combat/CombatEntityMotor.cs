@@ -519,6 +519,12 @@ namespace Stirge.Combat
         {
             if (m_movementState != newState)
             {
+                // stop performing action when changing from Action state
+                if (m_movementState == MotorMovementState.Action)
+                {
+                    m_entity.TryStopPerformingAction();
+                }
+
                 m_movementState = newState;
 
                 switch (m_movementState)
