@@ -42,6 +42,8 @@ namespace Stirge.UtilityAI.Statuses
             target.Motor.SetVelocity(knockback);
 
             target.Motor.onBecomeGrounded += OnTargetBecomeGrounded;
+
+            target.OnEndStunned += OnTargetEndStun;
         }
 
         public override void OnUpdate(CombatEntity target)
@@ -57,10 +59,22 @@ namespace Stirge.UtilityAI.Statuses
         private void OnTargetBecomeGrounded(CombatEntity target)
         {
             // knockdown logic here
-            target.Motor.StartKnockdown(Duration);
+            target.Motor.StartKnockdown();
+            
             //Debug.Log("Landed"); // double check using this log if called at right time, when landing after being knocked back
+            //Debug.Break();
 
             target.Motor.onBecomeGrounded -= OnTargetBecomeGrounded;
+        }
+
+        private void OnTargetEndStun(CombatEntity target)
+        {
+            //Debug.Log("Stun Finished");
+            //Debug.Break();
+
+            target.Motor.EndKnockdown();
+
+            target.OnEndStunned -= OnTargetEndStun;
         }
 
         public enum LocalTo
