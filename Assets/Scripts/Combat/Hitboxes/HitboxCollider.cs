@@ -152,13 +152,13 @@ namespace Stirge.Combat.Hitboxes
                 m_group.InvokeOnHitEvent(data);
         }
 
-#if UNITY_EDITOR
         public override void SetProperties(CombatEntity owner, HitboxGroup group)
         {
             m_owner = owner;
             m_group = group;
         }
 
+#if UNITY_EDITOR
         private void OnValidate()
         {
             Collider[] cols = GetComponents<Collider>();

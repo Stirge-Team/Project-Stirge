@@ -67,8 +67,8 @@ namespace Stirge.Combat.Hitboxes
         }
 
 
-#if UNITY_EDITOR
         public abstract void SetProperties(CombatEntity owner, HitboxGroup group);
+#if UNITY_EDITOR
         protected void OnDrawGizmosSelected()
         {
             if (UnityEditor.Selection.activeGameObject == gameObject)
