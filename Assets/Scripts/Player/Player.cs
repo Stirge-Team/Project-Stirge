@@ -21,6 +21,8 @@ namespace Stirge.Player
         private float m_snappingMaxAngle = 90;
         [SerializeField] private LayerMask m_attackSnappingMask;
         private UtilityEnemy m_softlockTarget = null; //either move this to the camera or put the hard lock on here (along with some of the lock on code.)
+	private CombatEntity m_hardlockTarget = null;
+	private Transform m_lockOnTarget => m_hardlockTarget != null ? m_hardlockTarget.transform : (m_softlockTarget != null ? m_softlockTarget.transform : null);
         [SerializeField, Tooltip("How far until the soft lock target is cleared.")] private float m_softLockHoldRange = 2;
         protected PlayerMotor PlayerMotor => (PlayerMotor)base.Motor;
 
@@ -54,7 +56,7 @@ namespace Stirge.Player
             // if action is an Attack
             if (action.DoSnapping)
             {
-                if (m_softlockTarget == null || Vector3.Distance(transform.position, m_softlockTarget.transform.position) > m_softLockHoldRange || m_softlockTarget.IsDead()) //if the last target is out of range or dead
+                if (m_hardlockTarget == null && (m_softlockTarget == null || Vector3.Distance(transform.position, m_softlockTarget.transform.position) > m_softLockHoldRange || m_softlockTarget.IsDead())) //if the last target is out of range or dead
                 {
                     //clear the target as we're looking for a new one now
                     m_softlockTarget = null;
@@ -84,9 +86,9 @@ namespace Stirge.Player
                     }
                 }
                 //hard rotate the player towards valid target if there is one
-                if (m_softlockTarget != null)
+                if (m_lockOnTarget != null)
                 {
-                    transform.LookAt(new Vector3(m_softlockTarget.transform.position.x, transform.position.y, m_softlockTarget.transform.position.z)); //stupid ngl
+                    transform.LookAt(new Vector3(m_lockOnTarget.position.x, transform.position.y, m_lockOnTarget.position.z)); //stupid ngl
                 }
             }
 
@@ -96,6 +98,17 @@ namespace Stirge.Player
 	{
 	    if(target == m_softlockTarget)
 		m_softlockTarget = null;
+	}
+
+	public void ReciveLockOnTarget(CombatEntity target)
+	{
+	    Debug.Log($"[{this.name}] Recived a hard lock on target!");
+	    m_hardlockTarget = target;
+	}
+	public void ClearLockOnTarget()
+	{
+	    Debug.Log($"[{this.name}] Clearing a hard lock on target.");
+	    m_hardlockTarget = null;
 	}
 
         protected override void OnActionEndInternal(PlayableDirector director)
