@@ -20,7 +20,7 @@ namespace Stirge.Player
         [SerializeField, Tooltip("The minimum angle (in degrees) to find a valid snapping target.")]
         private float m_snappingMaxAngle = 90;
         [SerializeField] private LayerMask m_attackSnappingMask;
-        private Transform m_softlockTarget = null; //either move this to the camera or put the hard lock on here (along with some of the lock on code.)
+        private UtilityEnemy m_softlockTarget = null; //either move this to the camera or put the hard lock on here (along with some of the lock on code.)
         [SerializeField, Tooltip("How far until the soft lock target is cleared.")] private float m_softLockHoldRange = 2;
         protected PlayerMotor PlayerMotor => (PlayerMotor)base.Motor;
 
@@ -54,7 +54,7 @@ namespace Stirge.Player
             // if action is an Attack
             if (action.DoSnapping)
             {
-                if (m_softlockTarget == null || Vector3.Distance(transform.position, m_softlockTarget.position) > m_softLockHoldRange) //if the last target is out of range or dead
+                if (m_softlockTarget == null || Vector3.Distance(transform.position, m_softlockTarget.transform.position) > m_softLockHoldRange || m_softlockTarget.IsDead()) //if the last target is out of range or dead
                 {
                     //clear the target as we're looking for a new one now
                     m_softlockTarget = null;
@@ -62,25 +62,23 @@ namespace Stirge.Player
                     //use the attack data to determine the range to check, TODO - currently not possible
                     RaycastHit[] hits = Physics.SphereCastAll(transform.position, action.Range, transform.forward, action.Range, m_attackSnappingMask);
 
-                    if (hits.Length > 0)
+                    Debug.Log("Attempting to snap the player to a nearby target");
+		    //only check against a given angle infront of the player (90 degress currently) - the player whipping around might be annoying
+                    float recordAngle = m_snappingMaxAngle;
+                    foreach (var hit in hits)
                     {
-                        Debug.Log("Attempting to snap the player to a nearby target");
-                        //only check against a given angle infront of the player (90 degress currently) - the player whipping around might be annoying
-                        float recordAngle = m_snappingMaxAngle;
-                        foreach (var hit in hits)
+			var cEnt = AbsoluteParent.GetAbsoluteParent(hit.transform).GetComponentInChildren<UtilityEnemy>();
+                        if (cEnt != null && hit.transform != transform && !cEnt.IsDead()) //change to hittable later
                         {
-                            if (AbsoluteParent.GetAbsoluteParent(hit.transform).GetComponentInChildren<CombatEntity>() && hit.transform != transform) //change to hittable later
+                  	    //check angle against player forward
+                            Vector3 directionFromPlayer = (hit.transform.position - transform.position).normalized;
+                            float angleFromPlayer = Vector3.Angle(directionFromPlayer, transform.forward);
+                            Debug.Log($"Angle to nearby enemy, {hit.transform.name}, is: {angleFromPlayer}");
+                            if (Mathf.Abs(recordAngle) > Mathf.Abs(angleFromPlayer))
                             {
-                                //check angle against player forward
-                                Vector3 directionFromPlayer = (hit.transform.position - transform.position).normalized;
-                                float angleFromPlayer = Vector3.Angle(directionFromPlayer, transform.forward);
-                                Debug.Log($"Angle to nearby enemy, {hit.transform.name}, is: {angleFromPlayer}");
-                                if (Mathf.Abs(recordAngle) > Mathf.Abs(angleFromPlayer))
-                                {
-                                    Debug.Log($"Closer attack target found at angle {Mathf.Abs(angleFromPlayer)}");
-                                    m_softlockTarget = hit.transform;
-                                    recordAngle = angleFromPlayer;
-                                }
+                                Debug.Log($"Closer attack target found at angle {Mathf.Abs(angleFromPlayer)}");
+                                m_softlockTarget = cEnt;
+                                recordAngle = angleFromPlayer;
                             }
                         }
                     }
@@ -88,12 +86,17 @@ namespace Stirge.Player
                 //hard rotate the player towards valid target if there is one
                 if (m_softlockTarget != null)
                 {
-                    transform.LookAt(new Vector3(m_softlockTarget.position.x, transform.position.y, m_softlockTarget.position.z)); //stupid ngl
+                    transform.LookAt(new Vector3(m_softlockTarget.transform.position.x, transform.position.y, m_softlockTarget.transform.position.z)); //stupid ngl
                 }
             }
 
             base.PerformAction(action);
         }
+	private void ClearSoftlockOn(UtilityEnemy target)
+	{
+	    if(target == m_softlockTarget)
+		m_softlockTarget = null;
+	}
 
         protected override void OnActionEndInternal(PlayableDirector director)
         {
