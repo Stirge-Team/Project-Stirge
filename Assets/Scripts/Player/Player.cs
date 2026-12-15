@@ -15,7 +15,6 @@ namespace Stirge.Player
     {
         [Header("Player References")]
         [SerializeField] private PlayerInputProcessing m_input;
-        private UnityEngine.Camera m_camera;
 
         [Header("Attack Snapping")]
         [SerializeField, Tooltip("The minimum angle (in degrees) to find a valid snapping target.")]
@@ -36,44 +35,12 @@ namespace Stirge.Player
             {
                 Debug.LogError("Player is missing key components. Please ensure that the movement and input scripts are attached to the player!");
             }
-
-            if (m_camera == null)
-            {
-                m_camera = UnityEngine.Camera.main;
-            }
         }
 
-        protected override void FixedUpdateThis()
-        {
-            if (!IsPerformingAction)
-            {
-                Transform camTransform = m_camera.transform;
-                Vector3 attemptedMoveDirection = (new Vector3(camTransform.forward.x, 0, camTransform.forward.z) * m_inputDirection.y +
-                                                  new Vector3(camTransform.right.x, 0, camTransform.right.z) * m_inputDirection.x).normalized;
-                //TODO player rotation and lock on stuff here
-                if (attemptedMoveDirection.sqrMagnitude > 0)
-                {
-                    PlayerMotor.SetRotation(Quaternion.RotateTowards(transform.rotation, Quaternion.LookRotation(attemptedMoveDirection), PlayerMotor.CurrentMovementProperties.AngularSpeed * Time.fixedDeltaTime));
-                }
-
-                // add force if not at top speed or new direction is more than 90 deg away?
-                if (PlayerMotor.HorizontalSpeed < PlayerMotor.CurrentMovementProperties.HorizontalTopSpeed ||
-                   Vector3.Angle(PlayerMotor.HorizontalDirection, attemptedMoveDirection) > 90.0f)
-                {
-                    PlayerMotor.AddForceClamped(PlayerMotor.InputStrengthScalar.Evaluate(m_inputDirection.sqrMagnitude) * m_inputDirection.magnitude * transform.forward * PlayerMotor.CurrentMovementProperties.Acceleration * Time.fixedDeltaTime);
-                }
-                else if(!IsGettingMovementInput && PlayerMotor.IsGrounded) PlayerMotor.SetMovementState(MotorMovementState.Kinematic);
-                
-                if (IsGettingMovementInput)
-                    PlayerMotor.AddForceClamped(PlayerMotor.HorizontalDirection * -PlayerMotor.CurrentMovementProperties.Friction * Mathf.Clamp01(PlayerMotor.HorizontalSpeed) * Time.fixedDeltaTime);
-                else
-                    PlayerMotor.AddForceClamped(PlayerMotor.HorizontalDirection * -PlayerMotor.CurrentMovementProperties.Friction * Mathf.Clamp01(PlayerMotor.HorizontalSpeed) * 5f * Time.fixedDeltaTime);
-
-            }
-        }
         #endregion
 
         #region Inputs
+        //this function might be rendered unused with the timeline - i dont believe that the dodge needs this.
         public void AttemptJump(InputAction.CallbackContext context)
         {
             // prevent Player from jumping while Performing an Action or while Stunned
@@ -133,14 +100,6 @@ namespace Stirge.Player
             }
 
             base.PerformAction(action);
-        }
-        public void OnMove(InputAction.CallbackContext context)
-        {
-            // prevent movement input while Player is stunned
-            if (IsStunned)
-                m_inputDirection = Vector2.zero;
-            else
-                m_inputDirection = context.ReadValue<Vector2>();
         }
 
         protected override void OnActionEndInternal(PlayableDirector director)

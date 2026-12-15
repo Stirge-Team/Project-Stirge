@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Movement_Player_Grounded
   m_EditorClassIdentifier: Assembly-CSharp::Stirge.Combat.MovementProperties
   m_horizontalTopSpeed: 18
-  m_acceleration: 3000
-  m_angularSpeed: 1200
+  m_acceleration: 300
+  m_angularSpeed: 36
   m_friction: 2000

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -75,6 +76,8 @@ namespace Stirge.Combat
         private float m_airTime;
         private bool m_isGrounded = false;
         private readonly RaycastHit[] m_groundedCheckHits = new RaycastHit[10];
+        private bool m_preventRotations;
+        private bool m_preventTranslations;
 
         // reference properties
         public new Transform transform => m_transform;
@@ -96,6 +99,8 @@ namespace Stirge.Combat
         protected float friction => CurrentMovementProperties.Friction;
         protected float verticalTopSpeed => m_verticalTopSpeed;
         protected float maxFallingSpeed => m_maxFallingSpeed;
+        protected bool preventingRotations => m_preventRotations;
+        protected bool preventingTranslations => m_preventTranslations;
 
         // public properties
         public MovementProperties CurrentMovementProperties => m_isGrounded ? m_groundedMovementProperties : m_aerialMovementProperties;
@@ -244,6 +249,30 @@ namespace Stirge.Combat
         {
             return m_rb.rotation;
         }
+
+        public void LockTranslations(bool lockState, float time = 0)
+        {
+            m_preventTranslations = lockState;
+	    if(time > 0)
+		StartCoroutine(UnlockTranslations(time));
+        }
+	private IEnumerator UnlockTranslations(float time)
+	{
+	    yield return new WaitForSeconds(time);
+	    m_preventTranslations = false;
+	}
+        public void LockRotations(bool lockState, float time = 0)
+        {
+            m_preventRotations = lockState;
+	    if(time > 0)
+		    StartCoroutine(UnlockRotations(time));
+        }
+	private IEnumerator UnlockRotations(float time)
+	{
+	    yield return new WaitForSeconds(time);
+	    m_preventRotations = false;
+	}
+
         #endregion
 
         #region Update
@@ -338,7 +367,7 @@ namespace Stirge.Combat
 
             m_targetHeading.y = 0;
 
-            if (transform.forward != m_targetHeading)
+            if (transform.forward != m_targetHeading && !m_preventRotations)
             {
                 Vector3 newHeading = Vector3.RotateTowards(transform.forward, m_targetHeading, angularSpeed * Time.fixedDeltaTime, 0f);
                 Quaternion newRotation = Quaternion.LookRotation(newHeading);
