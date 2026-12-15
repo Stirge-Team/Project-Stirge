@@ -202,5 +202,14 @@ namespace Stirge.Combat
             EndInvincibility((InvincibilityType)type);
         }
         #endregion
+
+        #region Debug
+        [ContextMenu("Restore Health")]
+        public void RestoreAllHealth()
+        {
+            ModifyHealth(m_baseHealth);
+        }
+        #endregion
+
     }
 }

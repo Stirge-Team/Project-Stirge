@@ -57,6 +57,11 @@ namespace Stirge.UtilityAI
             
             m_brain?.Update(this, m_target);
         }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            Debug.Log(collision.gameObject.name);
+        }
         #endregion
 
         #region Navigation

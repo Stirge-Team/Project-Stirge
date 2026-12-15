@@ -2892,7 +2892,7 @@ GameObject:
   - component: {fileID: 290246336}
   - component: {fileID: 290246335}
   - component: {fileID: 290246334}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Floor/Navmesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5906,7 +5906,7 @@ GameObject:
   - component: {fileID: 650241410}
   - component: {fileID: 650241409}
   - component: {fileID: 650241408}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Cathedral Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -12986,7 +12986,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1496934456}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Pillar Colliders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14445,9 +14445,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParticleInstancer
   m_particles:
   - m_name: Spawn
+    m_nameHash: 0
     m_particleEffect: {fileID: 7307422956041462421, guid: fa20e410a0bfb6a86a6ca57d86e1d21f, type: 3}
     m_defaultLocation: {fileID: 0}
   - m_name: Spawn
+    m_nameHash: 0
     m_particleEffect: {fileID: 5811371191471910201, guid: 2a3caf475e40e8823aa4e710e51293d8, type: 3}
     m_defaultLocation: {fileID: 0}
 --- !u!114 &1648556933
@@ -14509,7 +14511,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_spawnParticleName: Spawn
-  m_gizmoAlpha: 1
+  m_gizmoAlpha: 0.288
 --- !u!4 &1648556934
 Transform:
   m_ObjectHideFlags: 0
@@ -14916,7 +14918,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1698936483}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Ground Colliders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16046,7 +16048,7 @@ GameObject:
   - component: {fileID: 1821819885}
   - component: {fileID: 1821819884}
   - component: {fileID: 1821819883}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Terrain
   m_TagString: Untagged
   m_Icon: {fileID: 0}

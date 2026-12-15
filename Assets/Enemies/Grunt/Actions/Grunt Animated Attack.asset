@@ -32,8 +32,9 @@ MonoBehaviour:
   m_timeline: {fileID: 11400000, guid: 4294eba606159ec42beff58fa7513e15, type: 2}
   m_damage: 1
   m_range: 1.5
+  m_snapping: 0
   m_statuses:
-  - {fileID: 11400000, guid: aae41c5990fb19a4bbc8ef32dad826cb, type: 2}
+  - {fileID: 11400000, guid: 5999a511116d4364798792e0b2bc87c7, type: 2}
   m_conditions:
   - {fileID: -5080345411845564648}
   - {fileID: 1860610863265297057}

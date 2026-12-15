@@ -183,7 +183,7 @@ namespace Stirge.Combat.Hitboxes
                     Vector3 p1 = Owner.Motor.GetPosition();
                     Vector3 p2 = p1 + m_velocity;
                     Gizmos.DrawLine(p1, p2);
-                    UnityEditor.Handles.SphereHandleCap(0, p2, Quaternion.LookRotation(m_velocity), 3f, EventType.Repaint);
+                    UnityEditor.Handles.SphereHandleCap(0, p2, Quaternion.LookRotation(m_velocity), 1f, EventType.Repaint);
                     //Gizmos.DrawSphere(p2, .05f);
                 }
             }

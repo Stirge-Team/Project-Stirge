@@ -194,7 +194,7 @@ GameObject:
   - component: {fileID: 7180190061610985536}
   - component: {fileID: 9141183214979125400}
   - component: {fileID: 8732837682391215124}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,7 +295,7 @@ GameObject:
   - component: {fileID: 2052029490905673131}
   - component: {fileID: 7740593309568647384}
   - component: {fileID: 5848713720067748099}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Hurtbox 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -427,7 +427,7 @@ GameObject:
   - component: {fileID: 5639280442946798685}
   - component: {fileID: 7085002262634802384}
   - component: {fileID: 7222173868827136970}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Hurtbox 3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -526,7 +526,7 @@ GameObject:
   - component: {fileID: 2250887128016834261}
   - component: {fileID: 969231037863145012}
   - component: {fileID: 2042101971134210645}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Hurtbox 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -718,12 +718,16 @@ MonoBehaviour:
   m_data:
     m_collisionMask:
       serializedVersion: 2
-      m_Bits: 0
-    m_damage: 0
+      m_Bits: 1024
+    m_damage: 1
     m_cameraShakePreset: {fileID: 0}
     m_hitstopPreset: {fileID: 0}
     m_hitSound: {fileID: 0}
-    m_statusInflictData: []
+    m_statusInflictData:
+    - m_statusActionIndex: 0
+      m_inflictOnlyOnce: 1
+      m_stacks: 0
+      m_duration: 0.3
 --- !u!136 &4137221980406527490
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -757,7 +761,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1563225771803811911}
   - component: {fileID: 2712122423785718156}
-  m_Layer: 3
+  m_Layer: 9
   m_Name: Hurtbox Group
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2697,7 +2701,7 @@ MonoBehaviour:
   m_fallSpeedMultiplier: 0
   m_slideLayerMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 321
   m_slopeSlipperyness: 3
   m_walkableLayers:
     serializedVersion: 2
@@ -2709,10 +2713,12 @@ MonoBehaviour:
   m_penCheckRadius: 3
   m_penCheckMask:
     serializedVersion: 2
-    m_Bits: 65
+    m_Bits: 320
   m_nav: {fileID: 616382525492106720}
   m_deathAnimationStateName: Death
+  m_knockdownAnimationStateName: Knockdown
   m_isGroundedPropertyName: IsGrounded
+  m_getUpPropertyName: GetUp
   m_speedPropertyName: Speed
   m_isPerformingActionPropertyName: IsPerformingAction
 --- !u!114 &8233233498268620639

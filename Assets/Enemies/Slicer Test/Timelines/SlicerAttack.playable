@@ -220,15 +220,20 @@ MonoBehaviour:
   m_Name: HitboxClip
   m_EditorClassIdentifier: Assembly-CSharp::Stirge.AttackTimeline.HitboxClip
   m_template:
+    m_overrideData: 0
     m_hitboxData:
       m_collisionMask:
         serializedVersion: 2
-        m_Bits: 128
+        m_Bits: 1024
       m_damage: 1
       m_cameraShakePreset: {fileID: 0}
       m_hitstopPreset: {fileID: 0}
       m_hitSound: {fileID: 0}
-      m_statusInflictData: []
+      m_statusInflictData:
+      - m_statusActionIndex: 0
+        m_inflictOnlyOnce: 1
+        m_stacks: 0
+        m_duration: 0
 --- !u!114 &6152242168876675252
 MonoBehaviour:
   m_ObjectHideFlags: 1

@@ -22,6 +22,8 @@ namespace Stirge.Player
         [SerializeField] private LayerMask m_attackSnappingMask;
         private Transform m_softlockTarget = null; //either move this to the camera or put the hard lock on here (along with some of the lock on code.)
         [SerializeField, Tooltip("How far until the soft lock target is cleared.")] private float m_softLockHoldRange = 2;
+        [SerializeField] private bool m_debug;
+
         protected PlayerMotor PlayerMotor => (PlayerMotor)base.Motor;
 
         #region UnityEvents
@@ -64,7 +66,8 @@ namespace Stirge.Player
 
                     if (hits.Length > 0)
                     {
-                        Debug.Log("Attempting to snap the player to a nearby target");
+                        if (m_debug)
+                            Debug.Log("Attempting to snap the player to a nearby target");
                         //only check against a given angle infront of the player (90 degress currently) - the player whipping around might be annoying
                         float recordAngle = m_snappingMaxAngle;
                         foreach (var hit in hits)
@@ -74,10 +77,12 @@ namespace Stirge.Player
                                 //check angle against player forward
                                 Vector3 directionFromPlayer = (hit.transform.position - transform.position).normalized;
                                 float angleFromPlayer = Vector3.Angle(directionFromPlayer, transform.forward);
-                                Debug.Log($"Angle to nearby enemy, {hit.transform.name}, is: {angleFromPlayer}");
+                                if (m_debug)
+                                    Debug.Log($"Angle to nearby enemy, {hit.transform.name}, is: {angleFromPlayer}");
                                 if (Mathf.Abs(recordAngle) > Mathf.Abs(angleFromPlayer))
                                 {
-                                    Debug.Log($"Closer attack target found at angle {Mathf.Abs(angleFromPlayer)}");
+                                    if (m_debug)
+                                        Debug.Log($"Closer attack target found at angle {Mathf.Abs(angleFromPlayer)}");
                                     m_softlockTarget = hit.transform;
                                     recordAngle = angleFromPlayer;
                                 }
