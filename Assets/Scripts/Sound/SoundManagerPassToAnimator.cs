@@ -14,7 +14,6 @@ namespace Stirge.Sound
             {
                 Debug.LogError($"Sound Manager not found. Please check that the sound manager isn't disabled, add the sound manager to your scene or remove this script from {name}");
             }
-            else Debug.Log($"Sound Manager found as object {SoundManager.Instance}");
         }
         public void PlayClip(SoundClip clip)
         {

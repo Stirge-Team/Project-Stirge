@@ -8,13 +8,13 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/TheTestScene/DemoFallback/DemoFallback.unity
     guid: d936ab69209cb0a2d86f3069d66dfaf6
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TheTestScene/DemoFallback/DemoFallback2.unity
     guid: cde2689fefae7b5eda115e93969fd2ba
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/HenryScenes/LevelScene.unity
     guid: 98e0fcb78ba30bb4f94bd16d1a1345d3
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/TheTestScene/TheTestScene.unity
     guid: 1de112644ead50afa963af44b445b8fc
   - enabled: 0

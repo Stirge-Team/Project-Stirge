@@ -24,6 +24,8 @@ namespace Stirge.Player
 	private CombatEntity m_hardlockTarget = null;
 	private Transform m_lockOnTarget => m_hardlockTarget != null ? m_hardlockTarget.transform : (m_softlockTarget != null ? m_softlockTarget.transform : null);
         [SerializeField, Tooltip("How far until the soft lock target is cleared.")] private float m_softLockHoldRange = 2;
+        [SerializeField] private bool m_debug;
+
         protected PlayerMotor PlayerMotor => (PlayerMotor)base.Motor;
 
         #region UnityEvents

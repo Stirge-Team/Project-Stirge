@@ -48,6 +48,15 @@ namespace Stirge.Combat.Hitboxes
             }
         }
 
+        public override void SetProperties(CombatEntity owner, HitboxGroup group)
+        {
+            foreach (HitboxCollider hitbox in m_hitboxes)
+            {
+                if (hitbox != null)
+                    hitbox.SetProperties(owner, this);
+            }
+        }
+
 #if UNITY_EDITOR
         private void OnValidate()
         {
@@ -55,15 +64,6 @@ namespace Stirge.Combat.Hitboxes
             {
                 if (hitbox != null)
                     hitbox.SetProperties(Owner, this);
-            }
-        }
-
-        public override void SetProperties(CombatEntity owner, HitboxGroup group)
-        {
-            foreach (HitboxCollider hitbox in m_hitboxes)
-            {
-                if (hitbox != null)
-                    hitbox.SetProperties(owner, this);
             }
         }
 
@@ -75,6 +75,7 @@ namespace Stirge.Combat.Hitboxes
                     hitbox.DrawGizmos();
             }
         }
-    }
 #endif
+    }
+
 }
