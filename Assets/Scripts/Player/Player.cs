@@ -33,7 +33,7 @@ namespace Stirge.Player
         {
             if (!PlayerMotor || !m_input || !Health)
             {
-                Debug.LogError("Player is missing key components. Please ensure that the movement and input scripts are attached to the player!");
+                if(m_debug) Debug.LogError("Player is missing key components. Please ensure that the movement and input scripts are attached to the player!");
             }
         }
 
@@ -65,8 +65,8 @@ namespace Stirge.Player
                     //Check for nearby enemies - range value to be pulled from the attack data later on.
                     //use the attack data to determine the range to check, TODO - currently not possible
                     RaycastHit[] hits = Physics.SphereCastAll(transform.position, action.Range, transform.forward, action.Range, m_attackSnappingMask);
-
-                    Debug.Log("Attempting to snap the player to a nearby target");
+		    
+		    if(m_debug) Debug.Log("Attempting to snap the player to a nearby target");
 		    //only check against a given angle infront of the player (90 degress currently) - the player whipping around might be annoying
                     float recordAngle = m_snappingMaxAngle;
                     foreach (var hit in hits)
@@ -77,10 +77,10 @@ namespace Stirge.Player
                   	    //check angle against player forward
                             Vector3 directionFromPlayer = (hit.transform.position - transform.position).normalized;
                             float angleFromPlayer = Vector3.Angle(directionFromPlayer, transform.forward);
-                            Debug.Log($"Angle to nearby enemy, {hit.transform.name}, is: {angleFromPlayer}");
+                            if(m_debug) Debug.Log($"Angle to nearby enemy, {hit.transform.name}, is: {angleFromPlayer}");
                             if (Mathf.Abs(recordAngle) > Mathf.Abs(angleFromPlayer))
                             {
-                                Debug.Log($"Closer attack target found at angle {Mathf.Abs(angleFromPlayer)}");
+                                if(m_debug) Debug.Log($"Closer attack target found at angle {Mathf.Abs(angleFromPlayer)}");
                                 m_softlockTarget = cEnt;
                                 recordAngle = angleFromPlayer;
                             }
@@ -104,12 +104,12 @@ namespace Stirge.Player
 
 	public void ReciveLockOnTarget(CombatEntity target)
 	{
-	    Debug.Log($"[{this.name}] Recived a hard lock on target!");
+	    if(m_debug) Debug.Log($"[{this.name}] Recived a hard lock on target!");
 	    m_hardlockTarget = target;
 	}
 	public void ClearLockOnTarget()
 	{
-	    Debug.Log($"[{this.name}] Clearing a hard lock on target.");
+	    if(m_debug) Debug.Log($"[{this.name}] Clearing a hard lock on target.");
 	    m_hardlockTarget = null;
 	}
 
