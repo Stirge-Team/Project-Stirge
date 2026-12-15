@@ -13,6 +13,9 @@ namespace Stirge.AttackTimeline.SoundTrack
         private bool m_played = false;
         public override void ProcessFrame(Playable playable, FrameData info, object playerData)
         {
+	    if(m_played)
+                return;
+
 	    if(m_clip == null)
 	    {
 		Debug.LogError($"[{this}] There is no attached clip to this track so there is nothing to play! Please attach one in the timeline window!");
@@ -21,10 +24,7 @@ namespace Stirge.AttackTimeline.SoundTrack
 	    if(playerData == null)
 	    {
 		Debug.LogWarning($"[{this}] There is no proper player attached to play the sound from! Defaulting to the camera.");
-	    }
-
-            if(m_played)
-                return;
+	    }            
 
             SoundManager.Instance.PlaySoundClipAtPosition(m_clip, playerData != null ? (playerData as Transform).position : UnityEngine.Camera.main.transform.position);
             m_played = true;
