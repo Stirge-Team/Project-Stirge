@@ -2940,11 +2940,17 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 2623897731785976225, guid: ae4777eac01693fbda08f8951615af84, type: 3}
   m_PrefabInstance: {fileID: 921871855}
   m_PrefabAsset: {fileID: 0}
---- !u!4 &921871857 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4265002832720632163, guid: ae4777eac01693fbda08f8951615af84, type: 3}
+--- !u!114 &921871857 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4677010761502810818, guid: ae4777eac01693fbda08f8951615af84, type: 3}
   m_PrefabInstance: {fileID: 921871855}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd6c0afad80a47b5dac54b9c70cf7937, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stirge.Camera.LockOnCamera
 --- !u!1 &925962919
 GameObject:
   m_ObjectHideFlags: 0
@@ -5203,6 +5209,26 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 921871856}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 921871857}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerLockOn
+      objectReference: {fileID: 0}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Stirge.Camera.LockOnCamera, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2202064621031587732, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
