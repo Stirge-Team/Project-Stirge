@@ -1,5 +1,55 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1352366998829868927
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1842255265215688943}
+  - component: {fileID: 5224374576682656739}
+  m_Layer: 7
+  m_Name: Rumble Controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1842255265215688943
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352366998829868927}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2202064621031587732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5224374576682656739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352366998829868927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9078bf4827f00045aa41915a308c823, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stirge.Rumble.PlayerRumbleController
+  m_input: {fileID: 796190690318032605}
+  m_gamepadControlScheme: Gamepad
+  m_gamepadDetectionDelay: 0.2
+  m_isDebug: 0
+  m_debugMotorLowFrequencySpeed: 0
+  m_debugMotorHighFrequencySpeed: 0
 --- !u!1 &1405313347544295919
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,6 +609,7 @@ Transform:
   - {fileID: 8690628947174447064}
   - {fileID: 3698517762039800196}
   - {fileID: 6416019091389093433}
+  - {fileID: 1842255265215688943}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5169013462846126806
@@ -2404,6 +2455,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 321
   m_player: {fileID: 5169013462846126806}
+  m_camera: {fileID: 0}
   m_jumpHeight: 3
   m_coyoteTime: 0.2
   m_inputStrengthScalar:
