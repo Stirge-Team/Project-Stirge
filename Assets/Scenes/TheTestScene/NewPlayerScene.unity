@@ -3005,6 +3005,11 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 2623897731785976225, guid: ae4777eac01693fbda08f8951615af84, type: 3}
   m_PrefabInstance: {fileID: 921871855}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &921871857 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4265002832720632163, guid: ae4777eac01693fbda08f8951615af84, type: 3}
+  m_PrefabInstance: {fileID: 921871855}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &925962919
 GameObject:
   m_ObjectHideFlags: 0
@@ -5307,6 +5312,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Untextured Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8435260188512069401, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_camera
+      value: 
+      objectReference: {fileID: 921871857}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

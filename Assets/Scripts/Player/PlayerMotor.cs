@@ -1,28 +1,35 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Stirge.Player
 {
     using Combat;
-    using Stirge.Combat.Hitboxes;
-    using UnityEngine.InputSystem;
+    using Combat.Hitboxes;
 
     public class PlayerMotor : CombatEntityMotor
     {
         [Header("Player References")]
         [SerializeField] private Player m_player;
-	private Transform m_camera;
+	    [SerializeField] private Transform m_camera;
 
         [Header("Player Movement Properties")]
-        [SerializeField, Tooltip("How high (in units) the player should be able to jump.")]
-        private float m_jumpHeight = 1;
+        [Tooltip("How high (in units) the player should be able to jump.")]
+        [SerializeField] private float m_jumpHeight = 1;
         [SerializeField, Min(0f)] private float m_coyoteTime;
+        [Tooltip("How strong the player's input should register.")]
+        [SerializeField] private AnimationCurve m_inputStrengthScalar;
+
         private float m_coyoteCountdown;
-        [SerializeField, Tooltip("How strong the player's input should register.")]
-        private AnimationCurve m_inputStrengthScalar;
-        //[SerializeField, Tooltip("How much should the change in input is needed to trigger a burst/dash")]
-        //private float m_inputBurstThreashhold = 0.5f;
-        //[SerializeField]
-        //public float m_directionalBurstStrength = 2.0f;
+
+        /*
+        [Tooltip("How much should the change in input is needed to trigger a burst/dash")]
+        [SerializeField] private float m_inputBurstThreashhold = 0.5f;
+        [SerializeField] private float m_directionalBurstStrength = 2.0f;
+        */
+        // put as many initial values as you want the length to be
+        private readonly List<Vector2> m_inputCache = new(3) { Vector2.zero, Vector2.zero, Vector2.zero };
+        private int m_inputCacheSize;
 
         [Header("Player Animation Properties")]
         [SerializeField] private string m_speedPropertyName = "Speed";
@@ -30,7 +37,6 @@ namespace Stirge.Player
         [SerializeField] private string m_isPerformingActionPropertyName = "IsPerformingAction";
         [SerializeField] private string m_hitstunAnimName = "Hitstun";
         [SerializeField] private string m_deathAnimName = "Death";
-
 
         private int m_speedPropertyHash;
         private int m_isGroundedPropertyHash;
@@ -52,13 +58,11 @@ namespace Stirge.Player
         }
         public float HorizontalSpeed => HorizontalVelocity.sqrMagnitude;
         public Vector3 HorizontalDirection => HorizontalVelocity.normalized;
-        private Vector2 m_inputDirection = Vector2.zero;
-        public Vector2 InputDirection => m_inputDirection;
-        
 
-        public bool IsGettingMovementInput => InputDirection.magnitude > 0f;
-        public AnimationCurve InputStrengthScalar => m_inputStrengthScalar;
-        //private Vector2[] m_inputCache = new Vector2[] { Vector2.zero, Vector2.zero };
+        public Vector3 InputDirection => m_inputCache[0];
+        // use square magnitude when checking if vector size is greater than 0 to avoid using sq-root calc
+        public bool IsGettingMovementInput => InputDirection.sqrMagnitude > 0f;
+        
         //private float m_inputDelta => m_inputCache[1].magnitude - m_inputCache[0].magnitude;//).magnitude;
         //public bool HasRecivedSuddenInput => m_inputDelta > m_inputBurstThreashhold;
 
@@ -70,7 +74,9 @@ namespace Stirge.Player
             m_isPerformingActionPropertyHash = Animator.StringToHash(m_isPerformingActionPropertyName);
             m_hitstunAnimHash = Animator.StringToHash(m_hitstunAnimName);
             m_deathAnimHash = Animator.StringToHash(m_deathAnimName);
-	    m_camera = UnityEngine.Camera.main.transform;
+            // removed getting camera reference here as its unnecessary when we can just assign it in the editor
+
+            m_inputCacheSize = m_inputCache.Count;
         }
         protected override void OnUpdate()
         {
@@ -98,7 +104,7 @@ namespace Stirge.Player
 
 	    protected override void OnFixedUpdate()
 	    {
-	        ApplyDirectionalInput(m_camera);
+	        ApplyDirectionalInput();
 	    }
 
         protected override void OnEnableInternal()
@@ -135,11 +141,11 @@ namespace Stirge.Player
             Rigidbody.AddForce(force, ForceMode.Impulse);
         }
 
-        public void ApplyDirectionalInput(Transform cam)
+        public void ApplyDirectionalInput()
         {
             //figure out the input direction based on the given camera transform.
-            Vector3 attemptedMoveDirection = (new Vector3(cam.forward.x, 0, cam.forward.z) * InputDirection.y +
-                                              new Vector3(cam.right.x, 0, cam.right.z) * InputDirection.x).normalized;
+            Vector3 attemptedMoveDirection = (new Vector3(m_camera.forward.x, 0, m_camera.forward.z) * InputDirection.y +
+                                              new Vector3(m_camera.right.x, 0, m_camera.right.z) * InputDirection.x).normalized;
             //Todo: Lock on here
 
             //Remember the last input given
@@ -156,7 +162,7 @@ namespace Stirge.Player
                 {
                     //check alignment
                     float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0);
-                    m_currentVelocity = InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment * Time.fixedDeltaTime;
+                    m_currentVelocity = m_inputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment * Time.fixedDeltaTime;
 
                     //if (HasRecivedSuddenInput) AddVelocity(InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * m_targetHeading * m_directionalBurstStrength);
                 }
@@ -205,25 +211,32 @@ namespace Stirge.Player
             return false;
         }
 
-	public Vector2 SetInputDirection(Vector2 value)
+	    public void OnMove(InputAction.CallbackContext context)
         {
-            //l = 2; i = 1
-            //for(int i = m_inputCache.Length - 1; i > 0; i--)
-            //{
-            //    m_inputCache[i] = m_inputCache[i-1];
-            //}
-            m_inputDirection = value; //m_inputCache[0];
-
-            if (m_inputDirection.magnitude > 0) SetMovementState(MotorMovementState.Velocity);
-            else SetMovementState(MotorMovementState.Kinematic);
-
-            return m_inputDirection;
+            // Need to consider, how often does this fire?
+            // iirc, these event bindings only get called when the value changes,
+            // meaning in current form the input cache is not an accurate depiction of
+            // what input has been for the last x frames/fixed frames.
+            // There is a way to get the value every frame by getting a
+            // PlayerInput component reference and reading from the wanted
+            // binding.
+            if (m_player.IsStunned)
+            {
+                AddToInputCache(Vector2.zero);
+            }
+            else
+            {
+                AddToInputCache(context.ReadValue<Vector2>());
+            }
         }
 
-	public void OnMove(InputAction.CallbackContext context)
+        private void AddToInputCache(Vector2 inputVector)
         {
-            // prevent movement input while Player is stunned
-            SetInputDirection(m_player.IsStunned ? Vector2.zero : context.ReadValue<Vector2>());
+            // remove oldest value
+            m_inputCache.RemoveAt(m_inputCacheSize - 1);
+
+            // insert new value into front slot
+            m_inputCache.Insert(0, inputVector);
         }
         #endregion
     }
