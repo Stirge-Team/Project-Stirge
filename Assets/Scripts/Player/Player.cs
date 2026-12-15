@@ -24,8 +24,9 @@ namespace Stirge.Player
         [SerializeField, Tooltip("How far until the soft lock target is cleared.")] private float m_softLockHoldRange = 2;
         [SerializeField] private bool m_debug;
 
-        protected PlayerMotor PlayerMotor => (PlayerMotor)base.Motor;
         protected Vector2 m_inputDirection;
+
+        protected PlayerMotor PlayerMotor => (PlayerMotor)base.Motor;
         public bool IsGettingMovementInput => m_inputDirection.sqrMagnitude > 0f;
 
         #region UnityEvents
