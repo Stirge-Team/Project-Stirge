@@ -105,7 +105,7 @@ MonoBehaviour:
   m_Name: RumbleClip
   m_EditorClassIdentifier: Assembly-CSharp::Stirge.AttackTimeline.RumbleTrack.RumbleClip
   m_template:
-    m_preset: {fileID: 11400000, guid: e80b1ff3021314946b4156e968e1a74a, type: 2}
+    m_preset: {fileID: 11400000, guid: cac8dad13e489104e8e2b8577b7a23b6, type: 2}
     m_overrideDuration: 0
 --- !u!114 &-5094270738471937321
 MonoBehaviour:
@@ -302,7 +302,7 @@ MonoBehaviour:
     m_PreExtrapolationMode: 0
     m_PostExtrapolationTime: 0
     m_PreExtrapolationTime: 0
-    m_DisplayName: Test
+    m_DisplayName: Test Rumble
   m_Markers:
     m_Objects: []
 --- !u!114 &-149761948876162904
