@@ -15,6 +15,7 @@ namespace Stirge.UtilityAI
         [Header("Enemy Animation Properties")]
         [SerializeField] private string m_deathAnimationStateName = "Death";
         [SerializeField] private string m_knockdownAnimationStateName = "Knockdown";
+        [SerializeField] private string m_getUpAnimationStateName = "GetUp";
         [Space]
         [SerializeField] private string m_isGroundedPropertyName = "IsGrounded";
         [SerializeField] private string m_getUpPropertyName = "GetUp";
@@ -24,6 +25,7 @@ namespace Stirge.UtilityAI
         // animation properties
         private int m_deathAnimationStateHash;
         private int m_kockdownAnimationStateHash;
+        private int m_getUpAnimationStateHash;
         private int m_getUpPropertyHash;
         private int m_isGroundedPropertyHash;
         private int m_speedPropertyHash;
@@ -43,6 +45,7 @@ namespace Stirge.UtilityAI
 
             m_deathAnimationStateHash = Animator.StringToHash(m_deathAnimationStateName);
             m_kockdownAnimationStateHash = Animator.StringToHash(m_knockdownAnimationStateName);
+            m_getUpAnimationStateHash = Animator.StringToHash(m_getUpAnimationStateName);
             m_isGroundedPropertyHash = Animator.StringToHash(m_isGroundedPropertyName);
             m_getUpPropertyHash = Animator.StringToHash(m_getUpPropertyName);
             m_speedPropertyHash = Animator.StringToHash(m_speedPropertyName);
@@ -219,7 +222,7 @@ namespace Stirge.UtilityAI
             animator.Play(m_kockdownAnimationStateHash, 0, 0f);
 
             //set knockdown state
-            m_enemy.SetState(State.KnockedDown);
+            m_enemy.SetKnockdownState(KnockdownState.KnockedDown);
 
             //reset trigger if it is already active
             animator.ResetTrigger(m_getUpPropertyHash);
@@ -244,15 +247,11 @@ namespace Stirge.UtilityAI
                     yield return null;
 
                 //wait until get up animation is finished
-                int getUpAnimationHash = Animator.StringToHash(animator.GetCurrentAnimatorClipInfo(0)[0].clip.name);
-                while (getUpAnimationHash == Animator.StringToHash(animator.GetCurrentAnimatorClipInfo(0)[0].clip.name))
+                while (m_getUpAnimationStateHash == animator.GetCurrentAnimatorStateInfo(0).shortNameHash)
                     yield return null;
 
                 //Finish get up logic and make entity actionable again
-                m_enemy.SetState(State.Neutral);
-
-                //Debug.Break();
-                //Debug.Log("Got up");
+                m_enemy.SetKnockdownState(KnockdownState.Neutral);
             }
         }
         #endregion

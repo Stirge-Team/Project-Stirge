@@ -17,10 +17,10 @@ namespace Stirge.Combat
     }
 
     //very basic system for now
-    public enum State
+    public enum KnockdownState
     {
         Neutral, // idle/neutral state
-        Stunned, // if they are stunned
+        //Stunned, // if they are stunned
         KnockedDown, // if they are knocked down (to differentiate from regular stun)
     }
     
@@ -38,7 +38,7 @@ namespace Stirge.Combat
         // status fields
         protected List<Status> m_inflictedStatuses = new();
         private float m_stunCountdown;
-        private State m_currentState = State.Neutral;
+        private KnockdownState m_currentState = KnockdownState.Neutral;
 
         // combat fields
         private float m_baseDamage;
@@ -55,7 +55,7 @@ namespace Stirge.Combat
 
         // public properties
         public bool IsStunned => m_stunCountdown > 0f;
-        public bool IsActionable => m_currentState == State.Neutral;
+        public bool IsActionable => m_currentState == KnockdownState.Neutral;
         public bool IsPerformingAction => m_isPerformingAction;
         public float ActualDamage
         {
@@ -306,7 +306,7 @@ namespace Stirge.Combat
         }
         protected virtual void OnStopStun() { }
 
-        public void SetState(State stateToSet)
+        public void SetKnockdownState(KnockdownState stateToSet)
         {
             m_currentState = stateToSet;
         }
