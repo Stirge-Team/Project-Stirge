@@ -48,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stirge.Camera.CameraShakeController
   m_shakables:
   - {fileID: 7574891531911947050}
+  m_debug: 0
 --- !u!1 &6830264285074038967
 GameObject:
   m_ObjectHideFlags: 0
@@ -80,8 +81,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6830264285074038967}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.076866984, y: 0.31956547, z: -0.02601894, w: 0.94408286}
-  m_LocalPosition: {x: -4.4238625, y: 2.5696309, z: -7.1625586}
+  m_LocalRotation: {x: 0.051872835, y: 0.00000012644942, z: -0.000000006568131, w: 0.9986537}
+  m_LocalPosition: {x: -1.3869, y: 1.5999999, z: -12.998765}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -313,7 +314,6 @@ MonoBehaviour:
   m_disengaugeRange: 10
   m_lockTargetCameraWeight: 1
   m_lockTargetCameraRadius: 1
-  m_cameraSize: 0
 --- !u!114 &7574891531911947050
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,7 +346,8 @@ MonoBehaviour:
   m_cameraSize: 0.2
   m_occlusionMasks:
     serializedVersion: 2
-    m_Bits: 321
+    m_Bits: 65
+  m_debug: 0
 --- !u!1001 &2350874570439018847
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -361,31 +362,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1995005084200423484, guid: 06a7f68baffc15faf87972d861b43146, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.4238625
+      value: -1.3869011
       objectReference: {fileID: 0}
     - target: {fileID: 1995005084200423484, guid: 06a7f68baffc15faf87972d861b43146, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.5696309
+      value: 1.5999995
       objectReference: {fileID: 0}
     - target: {fileID: 1995005084200423484, guid: 06a7f68baffc15faf87972d861b43146, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.1625586
+      value: -12.998765
       objectReference: {fileID: 0}
     - target: {fileID: 1995005084200423484, guid: 06a7f68baffc15faf87972d861b43146, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.94408286
+      value: 0.9986537
       objectReference: {fileID: 0}
     - target: {fileID: 1995005084200423484, guid: 06a7f68baffc15faf87972d861b43146, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.076866984
+      value: 0.05187284
       objectReference: {fileID: 0}
     - target: {fileID: 1995005084200423484, guid: 06a7f68baffc15faf87972d861b43146, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.31956547
+      value: 0.00000012644944
       objectReference: {fileID: 0}
     - target: {fileID: 1995005084200423484, guid: 06a7f68baffc15faf87972d861b43146, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.02601894
+      value: -0.000000006568133
       objectReference: {fileID: 0}
     - target: {fileID: 1995005084200423484, guid: 06a7f68baffc15faf87972d861b43146, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
