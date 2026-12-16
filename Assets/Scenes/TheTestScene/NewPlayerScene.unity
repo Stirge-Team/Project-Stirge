@@ -4353,6 +4353,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1331193863 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4265002832720632163, guid: ae4777eac01693fbda08f8951615af84, type: 3}
+  m_PrefabInstance: {fileID: 921871855}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1336406691 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3797984759455495647, guid: b2186e2e283c9c348b77dbe5b8f6e8b5, type: 3}
@@ -5210,6 +5215,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 921871856}
     - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_DefaultControlScheme
+      value: Gamepad
+      objectReference: {fileID: 0}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
       propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 0
       objectReference: {fileID: 0}
@@ -5276,7 +5285,7 @@ PrefabInstance:
     - target: {fileID: 8435260188512069401, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
       propertyPath: m_camera
       value: 
-      objectReference: {fileID: 921871857}
+      objectReference: {fileID: 1331193863}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
