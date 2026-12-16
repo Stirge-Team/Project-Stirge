@@ -28,7 +28,7 @@ namespace Stirge.Player
         [SerializeField] private float m_directionalBurstStrength = 2.0f;
         */
         // put as many initial values as you want the length to be
-        private readonly List<Vector2> m_inputCache = new(3) { Vector2.zero, Vector2.zero, Vector2.zero };
+        private List<Vector2> m_inputCache = new(3) { Vector2.zero, Vector2.zero, Vector2.zero };
         private int m_inputCacheSize;
 
         [Header("Player Animation Properties")]
@@ -162,7 +162,7 @@ namespace Stirge.Player
                 {
                     //check alignment
                     float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0);
-                    m_currentVelocity = m_inputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment * Time.fixedDeltaTime;
+                    m_currentVelocity = m_inputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment;
 
                     //if (HasRecivedSuddenInput) AddVelocity(InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * m_targetHeading * m_directionalBurstStrength);
                 }
