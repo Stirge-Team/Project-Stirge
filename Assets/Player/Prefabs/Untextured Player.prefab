@@ -643,7 +643,7 @@ PlayableDirector:
   m_GameObject: {fileID: 6050839656796171245}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 0}
+  m_PlayableAsset: {fileID: 11400000, guid: 365c6bec81bc01d49b42634b145c0bf5, type: 2}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
@@ -2433,8 +2433,8 @@ MonoBehaviour:
   m_col: {fileID: 6330139077499344260}
   m_hurtboxes:
   - {fileID: 9206215865540436138}
-  m_defaultGroundedMovementState: 0
-  m_defaultAerialMovementState: 0
+  m_defaultGroundedMovementState: 1
+  m_defaultAerialMovementState: 1
   m_groundedMovementProperties: {fileID: 11400000, guid: 6d25c5ef176f1993d929c3d38c71b4cf, type: 2}
   m_aerialMovementProperties: {fileID: 11400000, guid: dbec2a8f79c4f73fc98d7619e41cc3b7, type: 2}
   m_drag: 0.05
@@ -2466,18 +2466,18 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0

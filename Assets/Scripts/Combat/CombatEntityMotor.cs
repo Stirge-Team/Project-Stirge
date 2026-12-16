@@ -619,10 +619,15 @@ namespace Stirge.Combat
         }
         protected virtual void OnActionStartInternal() { }
 
-        public virtual void OnActionEnd()
+        public void OnActionEnd()
         {
-            
+            // set movement state based on if its grounded
+            if (IsGrounded)
+                SetMovementState(m_defaultGroundedMovementState);
+            else
+                SetMovementState(m_defaultAerialMovementState);
         }
+        protected virtual void OnActionEndInternal() { }
         #endregion
 
 #if UNITY_EDITOR
