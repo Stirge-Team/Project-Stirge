@@ -4,21 +4,21 @@ using UnityEngine;
 namespace Stirge.Combat
 {
     [Flags]
-    public enum LockReason : sbyte
+    public enum LockReason : short
     {
-        None = 0,           // 0b_0000000
-        Action = 1,         // 0b_0000001
-        Stunned = 1 << 1,   // 0b_0000010
-        Knockback = 1 << 2, // 0b_0000100
-        Knockdown = 1 << 3, // 0b_0001000
-        All = -1
+        None = 0,           // 0
+        Action = 1,         // 1
+        Stunned = 1 << 1,   // 2
+        Knockback = 1 << 2, // 3
+        Knockdown = 1 << 3, // 4
+        All = ~None,
     }
 
     public struct ActionLock
     {
         private LockReason m_reasons;
 
-        public readonly bool IsActionable => m_reasons == 0;
+        public readonly bool IsActionable => m_reasons == LockReason.None;
 
         public void Lock(LockReason reason)
         {
@@ -26,25 +26,26 @@ namespace Stirge.Combat
         }
         public void Unlock(LockReason reason)
         {
-            m_reasons &= ~reason; // XOR
+            m_reasons &= ~reason; // invert AND
         }
 
         /// <summary>
-        /// Returns which reasons are currently Locked.
+        /// Returns the LockReasons.
         /// </summary>
         /// <returns></returns>
-        public LockReason GetReason()
+        public readonly LockReason GetReasons()
         {
             return m_reasons;
         }
+        
         /// <summary>
-        /// Returns which reasons of the reasons you provide are currently Locked.
+        /// If the ActionLock is locked for all of the provided LockReasons, then returns true.
         /// </summary>
         /// <param name="reason"></param>
         /// <returns></returns>
-        public LockReason GetReasons(LockReason reason)
+        public readonly bool IsLockedForReason(LockReason reason) // Stunend
         {
-            return m_reasons & reason;
+            return (m_reasons & reason) == reason;
         }
     }
 }
