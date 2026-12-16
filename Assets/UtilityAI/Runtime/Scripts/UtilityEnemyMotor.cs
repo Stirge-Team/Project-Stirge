@@ -256,15 +256,8 @@ namespace Stirge.UtilityAI
             // set action bool
             animator.SetBool(m_isPerformingActionPropertyHash, true);
         }
-
-        public override void OnActionEnd()
+        protected override void OnActionEndInternal()
         {
-            // set movement state based on if its grounded
-            if (IsGrounded)
-                SetMovementState(MotorMovementState.Navigation);
-            else
-                SetMovementState(MotorMovementState.Velocity);
-
             // set action bool
             animator.SetBool(m_isPerformingActionPropertyHash, false);
         }

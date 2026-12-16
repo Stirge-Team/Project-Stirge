@@ -13,6 +13,7 @@ namespace Stirge.AttackTimeline
     [Serializable]
     [TrackClipType(typeof(AnimationStatePlayableAsset))]
     [TrackBindingType(typeof(Animator))]
+    [TrackColor(173 / 255f, 215 / 255f, 230 / 255f)]
     public class AnimationStateTrack : TrackAsset
     {
 #if UNITY_EDITOR

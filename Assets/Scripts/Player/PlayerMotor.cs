@@ -28,7 +28,7 @@ namespace Stirge.Player
         [SerializeField] private float m_directionalBurstStrength = 2.0f;
         */
         // put as many initial values as you want the length to be
-        private readonly List<Vector2> m_inputCache = new(3) { Vector2.zero, Vector2.zero, Vector2.zero };
+        private List<Vector2> m_inputCache = new(3) { Vector2.zero, Vector2.zero, Vector2.zero };
         private int m_inputCacheSize;
 
         [Header("Player Animation Properties")]
@@ -125,10 +125,6 @@ namespace Stirge.Player
             // if leaving the ground, start coyote countdown
             m_coyoteCountdown = m_coyoteTime;
         }
-        protected override void OnBecomeGrounded()
-        {
-            SetMovementState(MotorMovementState.Kinematic);
-        }
 
         public bool AddForceClamped(Vector3 force, float minimumStrength = 0)
         {
@@ -157,19 +153,8 @@ namespace Stirge.Player
             //If we're moving slower then our top speed or turing around...
             if (!preventingTranslations)
 	        {
-                if (HorizontalSpeed < CurrentMovementProperties.HorizontalTopSpeed ||
-                        Vector3.Angle(HorizontalDirection, attemptedMoveDirection) > 90.0f)
-                {
-                    //check alignment
-                    float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0);
-                    m_currentVelocity = m_inputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * transform.forward * CurrentMovementProperties.Acceleration * directionFacingAlignment * Time.fixedDeltaTime;
-
-                    //if (HasRecivedSuddenInput) AddVelocity(InputStrengthScalar.Evaluate(InputDirection.sqrMagnitude) * m_targetHeading * m_directionalBurstStrength);
-                }
-                else if (!IsGettingMovementInput && IsGrounded)
-                {
-                    SetMovementState(MotorMovementState.Kinematic);
-                }
+                float directionFacingAlignment = Mathf.Max(Vector3.Dot(transform.forward, m_targetHeading), 0f);
+                m_currentVelocity = m_inputStrengthScalar.Evaluate(InputDirection.magnitude) * CurrentMovementProperties.HorizontalTopSpeed * directionFacingAlignment * transform.forward;
 	        }
             //apply friction
             //m_currentVelocity = HorizontalDirection * -CurrentMovementProperties.Friction * Mathf.Clamp01(HorizontalSpeed);

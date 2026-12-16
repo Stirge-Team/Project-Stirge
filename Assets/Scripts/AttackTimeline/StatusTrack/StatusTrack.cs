@@ -9,6 +9,7 @@ namespace Stirge.AttackTimeline.StatusTrack
 
     [TrackClipType(typeof(StatusClip))]
     [TrackBindingType(typeof(CombatEntity))]
+    [TrackColor(124 / 255f, 56 / 255f, 176 / 255f)]
     public class StatusTrack : TrackAsset
     {
         protected override void OnCreateClip(TimelineClip clip)
