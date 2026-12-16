@@ -2620,71 +2620,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &807737407
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 616382525492106720, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_Speed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5742239276836861200, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_Name
-      value: Grunt Animated Prefab
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6709328750528566165, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7777841883624343424, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
-      propertyPath: m_baseHealth
-      value: 10
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 61d0cd1655ea5d1498e9f2b9ea4b20e0, type: 3}
 --- !u!1001 &825597805
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3005,6 +2940,17 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 2623897731785976225, guid: ae4777eac01693fbda08f8951615af84, type: 3}
   m_PrefabInstance: {fileID: 921871855}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &921871857 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4677010761502810818, guid: ae4777eac01693fbda08f8951615af84, type: 3}
+  m_PrefabInstance: {fileID: 921871855}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd6c0afad80a47b5dac54b9c70cf7937, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Stirge.Camera.LockOnCamera
 --- !u!1 &925962919
 GameObject:
   m_ObjectHideFlags: 0
@@ -4407,6 +4353,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1331193863 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4265002832720632163, guid: ae4777eac01693fbda08f8951615af84, type: 3}
+  m_PrefabInstance: {fileID: 921871855}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1336406691 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3797984759455495647, guid: b2186e2e283c9c348b77dbe5b8f6e8b5, type: 3}
@@ -5263,6 +5214,30 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 921871856}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_DefaultControlScheme
+      value: Gamepad
+      objectReference: {fileID: 0}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 921871857}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerLockOn
+      objectReference: {fileID: 0}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Stirge.Camera.LockOnCamera, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 796190690318032605, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2202064621031587732, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -5307,6 +5282,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Untextured Player
       objectReference: {fileID: 0}
+    - target: {fileID: 8435260188512069401, guid: 628fd96523213854b8fc65af7ec36b8c, type: 3}
+      propertyPath: m_camera
+      value: 
+      objectReference: {fileID: 1331193863}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5667,7 +5646,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1837138429
 Transform:
   m_ObjectHideFlags: 0
@@ -6704,4 +6683,3 @@ SceneRoots:
   - {fileID: 1512013588}
   - {fileID: 921871855}
   - {fileID: 1663362561}
-  - {fileID: 807737407}
