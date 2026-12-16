@@ -44,7 +44,7 @@ namespace Stirge.UtilityAI
 
             // prevent stunned Enemies from performing,
             // but still allow evaluation?
-            if (!user.IsStunned)
+            if (!user.IsStunned && user.IsActionable)
             {
                 CurrentAction?.Perform(user, target);
                 CurrentMovementGoal?.Perform(user, target);

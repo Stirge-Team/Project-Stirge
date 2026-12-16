@@ -218,6 +218,9 @@ namespace Stirge.UtilityAI
             //play the knockdown animation
             animator.Play(m_kockdownAnimationStateHash, 0, 0f);
 
+            //set knockdown state
+            m_enemy.SetState(State.KnockedDown);
+
             //reset trigger if it is already active
             animator.ResetTrigger(m_getUpPropertyHash);
         }
@@ -226,6 +229,31 @@ namespace Stirge.UtilityAI
         {
             //play pick up animation
             animator.SetTrigger(m_getUpPropertyHash);
+
+            StopCoroutine(WaitForEndOfTransition());
+
+            StartCoroutine(WaitForEndOfTransition());
+
+            IEnumerator WaitForEndOfTransition()
+            {
+                //wait one update (so trigger can activate)
+                yield return null;
+
+                //wait until first transition is finished
+                while (animator.IsInTransition(0)) 
+                    yield return null;
+
+                //wait until get up animation is finished
+                int getUpAnimationHash = Animator.StringToHash(animator.GetCurrentAnimatorClipInfo(0)[0].clip.name);
+                while (getUpAnimationHash == Animator.StringToHash(animator.GetCurrentAnimatorClipInfo(0)[0].clip.name))
+                    yield return null;
+
+                //Finish get up logic and make entity actionable again
+                m_enemy.SetState(State.Neutral);
+
+                //Debug.Break();
+                //Debug.Log("Got up");
+            }
         }
         #endregion
 

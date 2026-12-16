@@ -15,6 +15,14 @@ namespace Stirge.Combat
         Additive,
         Multiplicative
     }
+
+    //very basic system for now
+    public enum State
+    {
+        Neutral, // idle/neutral state
+        Stunned, // if they are stunned
+        KnockedDown, // if they are knocked down (to differentiate from regular stun)
+    }
     
     public abstract class CombatEntity : MonoBehaviour
     {
@@ -22,7 +30,7 @@ namespace Stirge.Combat
         [SerializeField] private CombatEntityMotor m_motor;
         [SerializeField] private EntityHealth m_health;
         [SerializeField] private PlayableDirector m_director;
-
+        
         // action fields
         private Action m_currentAction;
         protected bool m_isPerformingAction;
@@ -30,6 +38,7 @@ namespace Stirge.Combat
         // status fields
         protected List<Status> m_inflictedStatuses = new();
         private float m_stunCountdown;
+        private State m_currentState = State.Neutral;
 
         // combat fields
         private float m_baseDamage;
@@ -46,6 +55,7 @@ namespace Stirge.Combat
 
         // public properties
         public bool IsStunned => m_stunCountdown > 0f;
+        public bool IsActionable => m_currentState == State.Neutral;
         public bool IsPerformingAction => m_isPerformingAction;
         public float ActualDamage
         {
@@ -295,6 +305,11 @@ namespace Stirge.Combat
             OnStopStun();
         }
         protected virtual void OnStopStun() { }
+
+        public void SetState(State stateToSet)
+        {
+            m_currentState = stateToSet;
+        }
         #endregion
 
         #region Actions
